@@ -1,0 +1,3815 @@
+{
+  "meta": {
+    "name": "BitChord Desktop Traditional Chinese (zh-TW)",
+    "target_version": "1.12.0",
+    "notes": "可依個人習慣編輯右側的繁體中文譯文，儲存後執行 apply_zh_tw.bat 即可重新套用。"
+  },
+  "files": {
+    "out/main.cjs": [
+      [
+        "hl: \"en\", gl: \"US\"",
+        "hl: \"zh-TW\", gl: \"TW\""
+      ]
+    ],
+    "innertube": [
+      [
+        "n.create({cache:new i(!0),fetch:e,retrieve_player:!0})",
+        "n.create({lang:`zh-TW`,cache:new i(!0),fetch:e,retrieve_player:!0})"
+      ]
+    ],
+    "api": [
+      [
+        "recent:{title:`Recently Played`",
+        "recent:{title:`最近播放`"
+      ],
+      [
+        "artists:{title:`Artists`",
+        "artists:{title:`藝人`"
+      ],
+      [
+        "albums:{title:`Albums`",
+        "albums:{title:`專輯`"
+      ],
+      [
+        "songs:{title:`Songs`",
+        "songs:{title:`歌曲`"
+      ],
+      [
+        "\"made-for-you\":{title:`Made for You`",
+        "\"made-for-you\":{title:`為您推薦`"
+      ],
+      [
+        "playlists:{title:`All Playlists`",
+        "playlists:{title:`所有播放清單`"
+      ],
+      [
+        "/\\b(plays|views)$/i",
+        "/\\b(plays|views)$|次播放|次觀看/i"
+      ],
+      [
+        "/history/i",
+        "/history|紀錄|記錄/i"
+      ],
+      [
+        "/^Artist/i",
+        "/^Artist|^藝人|^演出者/i"
+      ],
+      [
+        "/^Album|^Single|^EP/i",
+        "/^Album|^Single|^EP|^專輯|^單曲/i"
+      ],
+      [
+        "/^Playlist/i",
+        "/^Playlist|^播放清單/i"
+      ],
+      [
+        "/^Video/i",
+        "/^Video|^影片/i"
+      ]
+    ],
+    "out/tray.html": [
+      [
+        "<title>BitChord Tray</title>",
+        "<title>BitChord 系統匣</title>"
+      ],
+      [
+        "aria-label=\"Open song\"",
+        "aria-label=\"開啟歌曲\""
+      ],
+      [
+        "id=\"artist\" type=\"button\" disabled>Nothing playing</button>",
+        "id=\"artist\" type=\"button\" disabled>目前無播放內容</button>"
+      ],
+      [
+        "title=\"Shuffle\" aria-label=\"Shuffle\"",
+        "title=\"隨機播放\" aria-label=\"隨機播放\""
+      ],
+      [
+        "title=\"Previous\" aria-label=\"Previous\"",
+        "title=\"上一首\" aria-label=\"上一首\""
+      ],
+      [
+        "title=\"Play\" aria-label=\"Play\"",
+        "title=\"播放\" aria-label=\"播放\""
+      ],
+      [
+        "title=\"Next\" aria-label=\"Next\"",
+        "title=\"下一首\" aria-label=\"下一首\""
+      ],
+      [
+        "title=\"Repeat: Off\" aria-label=\"Repeat\"",
+        "title=\"重複播放：關閉\" aria-label=\"重複播放\""
+      ],
+      [
+        "<span id=\"like-label\">Like</span>",
+        "<span id=\"like-label\">喜歡</span>"
+      ],
+      [
+        "<span>Add to Playlist</span>",
+        "<span>加入播放清單</span>"
+      ],
+      [
+        "<span>Start Radio</span>",
+        "<span>開始電台</span>"
+      ],
+      [
+        "<span id=\"mute-label\">Mute</span>",
+        "<span id=\"mute-label\">靜音</span>"
+      ],
+      [
+        "id=\"mute-badge\" hidden>Muted</span>",
+        "id=\"mute-badge\" hidden>已靜音</span>"
+      ],
+      [
+        "<span>Open BitChord</span>",
+        "<span>開啟 BitChord</span>"
+      ],
+      [
+        "<span>Minimize to Tray</span>",
+        "<span>最小化至系統匣</span>"
+      ],
+      [
+        "<span>Quit BitChord</span>",
+        "<span>結束 BitChord</span>"
+      ],
+      [
+        "title=\"Back\" aria-label=\"Back\"",
+        "title=\"返回\" aria-label=\"返回\""
+      ],
+      [
+        "id=\"pl-header-title\">Add to Playlist</span>",
+        "id=\"pl-header-title\">加入播放清單</span>"
+      ],
+      [
+        "'Loading playlists…'",
+        "'正在載入播放清單…'"
+      ],
+      [
+        "'Couldn’t load playlists'",
+        "'無法載入播放清單'"
+      ],
+      [
+        "'No playlists yet'",
+        "'尚無播放清單'"
+      ],
+      [
+        "'Adding…'",
+        "'加入中…'"
+      ],
+      [
+        "'Added'",
+        "'已加入'"
+      ],
+      [
+        "'Failed'",
+        "'失敗'"
+      ],
+      [
+        "'Now Playing'",
+        "'正在播放'"
+      ],
+      [
+        "'Pause'",
+        "'暫停'"
+      ],
+      [
+        "'Play'",
+        "'播放'"
+      ],
+      [
+        "'Shuffle: On'",
+        "'隨機播放：開啟'"
+      ],
+      [
+        "'Shuffle: Off'",
+        "'隨機播放：關閉'"
+      ],
+      [
+        "'Repeat: One'",
+        "'重複播放：單曲'"
+      ],
+      [
+        "'Repeat: All'",
+        "'重複播放：全部'"
+      ],
+      [
+        "'Repeat: Off'",
+        "'重複播放：關閉'"
+      ],
+      [
+        "'Unmute'",
+        "'取消靜音'"
+      ],
+      [
+        "'Unlike'",
+        "'取消喜歡'"
+      ],
+      [
+        "'Like'",
+        "'喜歡'"
+      ]
+    ],
+    "HomePage": [
+      [
+        "`Recently Played`",
+        "`最近播放`"
+      ],
+      [
+        "title:`Home`",
+        "title:`首頁`"
+      ]
+    ],
+    "BrowsePage": [
+      [
+        "||`Browse`",
+        "||`瀏覽`"
+      ]
+    ],
+    "NewPage": [
+      [
+        "title:`New`",
+        "title:`最新探索`"
+      ]
+    ],
+    "NotFoundPage": [
+      [
+        "title:`Page not found`",
+        "title:`找不到頁面`"
+      ],
+      [
+        "`This page doesn’t exist. `",
+        "`此頁面不存在。`"
+      ],
+      [
+        "children:`Go to Home`",
+        "children:`返回首頁`"
+      ]
+    ],
+    "States": [
+      [
+        "`Browse `",
+        "`瀏覽`"
+      ],
+      [
+        "` with the BitChord extension`",
+        "`（需搭配 BitChord 瀏覽器擴充功能）`"
+      ],
+      [
+        "`The extension lets this page reach YouTube Music from your own browser. Addons and lyrics work without it.`",
+        "`擴充功能可讓此頁面透過您的瀏覽器連線至 YouTube Music。擴充來源 (Addons) 與歌詞功能不需此擴充功能即可使用。`"
+      ],
+      [
+        "`Get the Extension`",
+        "`取得擴充功能`"
+      ],
+      [
+        "`Couldn’t load this page`",
+        "`無法載入此頁面`"
+      ],
+      [
+        "`Try Again`",
+        "`再試一次`"
+      ],
+      [
+        "`Couldn’t load more.`",
+        "`無法載入更多內容。`"
+      ]
+    ],
+    "ConfirmDialog": [
+      [
+        "`Cancel`",
+        "`取消`"
+      ],
+      [
+        "`Don’t show this again`",
+        "`不再顯示此提示`"
+      ]
+    ],
+    "SearchPage": [
+      [
+        "song:`Song`",
+        "song:`歌曲`"
+      ],
+      [
+        "video:`Video`",
+        "video:`影片`"
+      ],
+      [
+        "album:`Album`",
+        "album:`專輯`"
+      ],
+      [
+        "artist:`Artist`",
+        "artist:`藝人`"
+      ],
+      [
+        "playlist:`Playlist`",
+        "playlist:`播放清單`"
+      ],
+      [
+        "podcast:`Podcast`",
+        "podcast:`Podcast`"
+      ],
+      [
+        "`Artists`",
+        "`藝人`"
+      ],
+      [
+        "`Albums`",
+        "`專輯`"
+      ],
+      [
+        "`Songs`",
+        "`歌曲`"
+      ],
+      [
+        "`Playlists`",
+        "`播放清單`"
+      ],
+      [
+        "`Videos`",
+        "`影片`"
+      ],
+      [
+        "title:`No Results`",
+        "title:`找不到結果`"
+      ],
+      [
+        "`Try a new search for something other than “${e}”.`",
+        "`請嘗試搜尋「${e}」以外的關鍵字。`"
+      ],
+      [
+        "\"aria-label\":`Top Results`",
+        "\"aria-label\":`最佳結果`"
+      ],
+      [
+        "children:`Top Results`",
+        "children:`最佳結果`"
+      ],
+      [
+        "`Browse Categories`",
+        "`瀏覽分類`"
+      ],
+      [
+        "`None of your addons has anything for “${e}”.`",
+        "`您的擴充來源 (Addons) 中找不到「${e}」的相關結果。`"
+      ],
+      [
+        "`Hi-Res`",
+        "`高解析 (Hi-Res)`"
+      ],
+      [
+        "\"aria-label\":`Addon results`",
+        "\"aria-label\":`擴充來源結果`"
+      ],
+      [
+        "title:`Addons: ${e}`",
+        "title:`擴充來源：${e}`"
+      ],
+      [
+        "\"aria-label\":`Search in`",
+        "\"aria-label\":`搜尋範圍`"
+      ],
+      [
+        "children:`Addons`",
+        "children:`擴充來源 (Addons)`"
+      ],
+      [
+        "placeholder:`Artists, Songs, Lyrics, and More`",
+        "placeholder:`藝人、歌曲、歌詞及更多內容`"
+      ],
+      [
+        "\"aria-label\":`Search`",
+        "\"aria-label\":`搜尋`"
+      ],
+      [
+        "\"aria-label\":`Clear`",
+        "\"aria-label\":`清除`"
+      ],
+      [
+        "title:`Search Your Addons`",
+        "title:`搜尋您的擴充來源 (Addons)`"
+      ],
+      [
+        "detail:`Songs straight from your addons, in the quality they offer.`",
+        "detail:`直接從您的擴充來源取得歌曲，並提供其最高音質。`"
+      ],
+      [
+        "what:`and search YouTube Music`",
+        "what:`並搜尋 YouTube Music`"
+      ]
+    ],
+    "LibraryPage": [
+      [
+        "what:`your library`",
+        "what:`您的媒體庫`"
+      ],
+      [
+        "title:`Sign in to see your library`",
+        "title:`登入以查看媒體庫`"
+      ],
+      [
+        "detail:`BitChord uses the YouTube Music account this browser is signed in to. Sign in on music.youtube.com, then come back.`",
+        "detail:`BitChord 會使用瀏覽器目前登入的 YouTube Music 帳號。請先於 music.youtube.com 登入後再回來。`"
+      ],
+      [
+        "title:`Nothing here yet`",
+        "title:`這裡還沒有內容`"
+      ]
+    ],
+    "AlbumPage": [
+      [
+        "`No songs matching “`",
+        "`找不到符合「`"
+      ]
+    ],
+    "PlaylistPage": [
+      [
+        "`No songs matching “`",
+        "`找不到符合「`"
+      ],
+      [
+        "children:`Loading more songs…`",
+        "children:`正在載入更多歌曲…`"
+      ]
+    ],
+    "AlbumActions": [
+      [
+        "label:`Default order`",
+        "label:`預設順序`"
+      ],
+      [
+        "label:`Alphabetical (A to Z)`",
+        "label:`依名稱排序 (A 到 Z)`"
+      ],
+      [
+        "label:`Alphabetical (Z to A)`",
+        "label:`依名稱排序 (Z 到 A)`"
+      ],
+      [
+        "label:`Reverse order`",
+        "label:`反轉順序`"
+      ],
+      [
+        "`${i.completed} of ${i.total} song${i.total===1?``:`s`}`",
+        "`已完成 ${i.completed} / ${i.total} 首歌曲`"
+      ],
+      [
+        "`${n}% · Cancel`",
+        "`${n}% · 取消`"
+      ],
+      [
+        ":`Cancel`",
+        ":`取消`"
+      ],
+      [
+        "children:`Downloading`",
+        "children:`下載中`"
+      ],
+      [
+        "children:`Remove`",
+        "children:`移除`"
+      ],
+      [
+        "children:`Downloaded`",
+        "children:`已下載`"
+      ],
+      [
+        "`${f} of ${l.length} remaining`",
+        "`剩餘 ${f} / ${l.length} 首`"
+      ],
+      [
+        "children:`Download all`",
+        "children:`全部下載`"
+      ],
+      [
+        "children:`Add to playlist`",
+        "children:`加入播放清單`"
+      ],
+      [
+        "`Playing next`",
+        "`即將播放`"
+      ],
+      [
+        "children:`Play next`",
+        "children:`下一首播放`"
+      ],
+      [
+        "`Added to queue`",
+        "`已加入待播清單`"
+      ],
+      [
+        "children:`Add to queue`",
+        "children:`加入待播清單`"
+      ],
+      [
+        "`Link copied`",
+        "`已複製連結`"
+      ],
+      [
+        "children:`Share`",
+        "children:`分享`"
+      ],
+      [
+        "\"aria-label\":`Sort ${x}`",
+        "\"aria-label\":`排序${x}`"
+      ],
+      [
+        "title:`Order`",
+        "title:`排序`"
+      ],
+      [
+        "\"aria-label\":`Search ${x}`",
+        "\"aria-label\":`搜尋${x}`"
+      ],
+      [
+        "title:`Search`",
+        "title:`搜尋`"
+      ],
+      [
+        "placeholder:`Find in ${x}`",
+        "placeholder:`在${x}中尋找`"
+      ],
+      [
+        "\"aria-label\":`Filter songs in ${x}`",
+        "\"aria-label\":`篩選${x}中的歌曲`"
+      ],
+      [
+        "\"aria-label\":`Close ${x} search`",
+        "\"aria-label\":`關閉${x}搜尋`"
+      ],
+      [
+        "title:`Close`",
+        "title:`關閉`"
+      ],
+      [
+        "\"aria-label\":`Cancel download for ${t}`",
+        "\"aria-label\":`取消下載 ${t}`"
+      ],
+      [
+        "`Cancel download (${G}%)`",
+        "`取消下載 (${G}%)`"
+      ],
+      [
+        ":`Cancel download`",
+        ":`取消下載`"
+      ],
+      [
+        "label:`Order ${t}`",
+        "label:`排序 ${t}`"
+      ],
+      [
+        "children:`Order`",
+        "children:`排序方式`"
+      ]
+    ],
+    "ArtistPage": [
+      [
+        "`${e} ${e===1?`song`:`songs`}`",
+        "`${e} 首歌曲`"
+      ],
+      [
+        "`${t} ${t===1?`song`:`songs`}`",
+        "`${t} 首歌曲`"
+      ],
+      [
+        "\"aria-label\":`Latest Release`",
+        "\"aria-label\":`最新發行`"
+      ],
+      [
+        "children:`Latest Release`",
+        "children:`最新發行`"
+      ],
+      [
+        "\"aria-label\":`Play ${e.title}`",
+        "\"aria-label\":`播放 ${e.title}`"
+      ],
+      [
+        "title:`${J.name}: Top Songs`",
+        "title:`${J.name}：熱門歌曲`"
+      ],
+      [
+        "\"aria-label\":`Share artist`",
+        "\"aria-label\":`分享藝人`"
+      ],
+      [
+        "title:`Share`",
+        "title:`分享`"
+      ],
+      [
+        "`Link copied`",
+        "`已複製連結`"
+      ],
+      [
+        "\"aria-label\":`Play ${J.name}`",
+        "\"aria-label\":`播放 ${J.name}`"
+      ]
+    ],
+    "DetailHeader": [
+      [
+        "children:`MORE`",
+        "children:`更多`"
+      ],
+      [
+        "\"aria-label\":`Shuffle`",
+        "\"aria-label\":`隨機播放`"
+      ],
+      [
+        "children:`Play`",
+        "children:`播放`"
+      ]
+    ],
+    "Lockups": [
+      [
+        "\"aria-label\":`Play ${e.title}`",
+        "\"aria-label\":`播放 ${e.title}`"
+      ]
+    ],
+    "ShelfView": [
+      [
+        "\"aria-label\":`Previous Page`",
+        "\"aria-label\":`上一頁`"
+      ],
+      [
+        "\"aria-label\":`Next Page`",
+        "\"aria-label\":`下一頁`"
+      ]
+    ],
+    "TrackList": [
+      [
+        "`Looking for this on YouTube Music…`",
+        "`正在 YouTube Music 上搜尋此歌曲…`"
+      ],
+      [
+        "`Not found on YouTube Music`",
+        "`在 YouTube Music 上找不到此歌曲`"
+      ],
+      [
+        "\"aria-label\":b?`Pause ${e.title}`:`Play ${e.title}`",
+        "\"aria-label\":b?`暫停 ${e.title}`:`播放 ${e.title}`"
+      ],
+      [
+        "`Not found`",
+        "`找不到`"
+      ],
+      [
+        "children:`Song`",
+        "children:`歌曲`"
+      ],
+      [
+        "children:`Artist`",
+        "children:`藝人`"
+      ],
+      [
+        "children:`Album`",
+        "children:`專輯`"
+      ],
+      [
+        "children:`Time`",
+        "children:`時間`"
+      ],
+      [
+        "\"aria-label\":`Songs`",
+        "\"aria-label\":`歌曲清單`"
+      ]
+    ],
+    "QualityBadge": [
+      [
+        "case`dolby`:return`Dolby Atmos`",
+        "case`dolby`:return`杜比全景聲 (Dolby Atmos)`"
+      ],
+      [
+        "case`hi-res`:return`Hi-Res Lossless`",
+        "case`hi-res`:return`高解析無損 (Hi-Res Lossless)`"
+      ],
+      [
+        "case`lossless`:return`Lossless`",
+        "case`lossless`:return`無損音質 (Lossless)`"
+      ],
+      [
+        "`Bit-Perfect`",
+        "`位元完美 (Bit-Perfect)`"
+      ],
+      [
+        "`Upgrading quality`",
+        "`正在提升音質`"
+      ],
+      [
+        "`Bit-Perfect · ${o().backendLabel}${d?.deviceName?` (${d.deviceName})`:``} — Audio Pipeline`",
+        "`位元完美 (Bit-Perfect) · ${o().backendLabel}${d?.deviceName?` (${d.deviceName})`:``} — 音訊訊號路徑`"
+      ],
+      [
+        "`${C} — Audio Pipeline`",
+        "`${C} — 音訊訊號路徑`"
+      ]
+    ],
+    "SpotifyPage": [
+      [
+        "what:`your Spotify playlists`",
+        "what:`您的 Spotify 播放清單`"
+      ],
+      [
+        "title:`Update the extension`",
+        "title:`請更新擴充功能`"
+      ],
+      [
+        "detail:`This version of the BitChord extension doesn’t include Spotify yet.`",
+        "detail:`此版本的 BitChord 瀏覽器擴充功能尚未支援 Spotify。`"
+      ],
+      [
+        "`Couldn’t read your Spotify account`",
+        "`無法讀取您的 Spotify 帳號`"
+      ],
+      [
+        "`Spotify didn’t answer.`",
+        "`Spotify 未回應。`"
+      ],
+      [
+        "`Spotify is disconnected`",
+        "`Spotify 已中斷連線`"
+      ],
+      [
+        "`You’re signed in to Spotify in this browser. Connect to see your playlists here.`",
+        "`您已在此瀏覽器登入 Spotify。連線後即可在此查看您的播放清單。`"
+      ],
+      [
+        "`Sign in to Spotify`",
+        "`登入 Spotify`"
+      ],
+      [
+        "`BitChord uses the Spotify account this browser is signed in to, through the extension.`",
+        "`BitChord 會透過瀏覽器擴充功能使用您登入的 Spotify 帳號。`"
+      ],
+      [
+        "g?.label===`Retry`?`Try Again`",
+        "g?.label===`Retry`?`再試一次`"
+      ],
+      [
+        "title:`No playlists yet`",
+        "title:`尚無播放清單`"
+      ]
+    ],
+    "SpotifyPlaylistPage": [
+      [
+        "what:`your Spotify playlists`",
+        "what:`您的 Spotify 播放清單`"
+      ],
+      [
+        "title:`Sign in to Spotify`",
+        "title:`登入 Spotify`"
+      ],
+      [
+        "detail:`Open Spotify in the sidebar to connect your account.`",
+        "detail:`請從側邊欄開啟 Spotify 以連結您的帳號。`"
+      ],
+      [
+        "title:`Spotify Playlist`",
+        "title:`Spotify 播放清單`"
+      ],
+      [
+        "`From Spotify. Songs are matched to YouTube Music by title, artist and length.`",
+        "`來自 Spotify。系統會依歌名、藝人與長度比對 YouTube Music 曲目。`"
+      ],
+      [
+        "`Importing…`",
+        "`匯入中…`"
+      ],
+      [
+        "children:`Make Playlist`",
+        "children:`建立播放清單`"
+      ]
+    ],
+    "DownloadsPage": [
+      [
+        "label:`Recently downloaded`",
+        "label:`最近下載`"
+      ],
+      [
+        "label:`Title (A to Z)`",
+        "label:`標題 (A 到 Z)`"
+      ],
+      [
+        "label:`Artist`",
+        "label:`藝人`"
+      ],
+      [
+        "label:`Album`",
+        "label:`專輯`"
+      ],
+      [
+        "label:`Largest size`",
+        "label:`檔案大小 (由大到小)`"
+      ],
+      [
+        "title:`Downloads`",
+        "title:`下載內容`"
+      ],
+      [
+        "`${t} sec`",
+        "`${t} 秒`"
+      ],
+      [
+        "`${r} hr ${i} min`",
+        "`${r} 小時 ${i} 分鐘`"
+      ],
+      [
+        "`${r} hr`",
+        "`${r} 小時`"
+      ],
+      [
+        "`${n} min`",
+        "`${n} 分鐘`"
+      ],
+      [
+        "??`Single`",
+        "??`單曲`"
+      ],
+      [
+        "||`Singles & Loose Tracks`",
+        "||`單曲與獨立曲目`"
+      ],
+      [
+        "||`Unknown Artist`",
+        "||`未知藝人`"
+      ],
+      [
+        "children:`Unknown Artist`",
+        "children:`未知藝人`"
+      ],
+      [
+        "`Lossless (${n})`",
+        "`無損音質 (${n})`"
+      ],
+      [
+        "`High quality (${n})`",
+        "`高音質 (${n})`"
+      ],
+      [
+        "\"aria-label\":`Active downloads`",
+        "\"aria-label\":`進行中的下載`"
+      ],
+      [
+        "children:`Active Queue`",
+        "children:`下載佇列`"
+      ],
+      [
+        ",` running`,",
+        ",` 進行中`,"
+      ],
+      [
+        "` · ${s.length} failed`",
+        "` · ${s.length} 個失敗`"
+      ],
+      [
+        "children:`Cancel`",
+        "children:`取消`"
+      ],
+      [
+        "\"aria-label\":`Cancel ${i?.title??t}`",
+        "\"aria-label\":`取消 ${i?.title??t}`"
+      ],
+      [
+        "children:`Dismiss`",
+        "children:`關閉`"
+      ],
+      [
+        "children:`Retry`",
+        "children:`重試`"
+      ],
+      [
+        "`${G.length} ${G.length===1?`song`:`songs`}`",
+        "`${G.length} 首歌曲`"
+      ],
+      [
+        "`${qe.length} ${qe.length===1?`album`:`albums`}`",
+        "`${qe.length} 張專輯`"
+      ],
+      [
+        "`Removed ${e.length} downloaded song${e.length===1?``:`s`}`",
+        "`已移除 ${e.length} 首已下載歌曲`"
+      ],
+      [
+        "children:`Downloads`",
+        "children:`下載內容`"
+      ],
+      [
+        "children:`Offline Library`",
+        "children:`離線媒體庫`"
+      ],
+      [
+        "\"aria-label\":`Shuffle downloads`",
+        "\"aria-label\":`隨機播放已下載歌曲`"
+      ],
+      [
+        "title:`Shuffle`",
+        "title:`隨機播放`"
+      ],
+      [
+        "children:`Play`",
+        "children:`播放`"
+      ],
+      [
+        "\"aria-label\":`Sort downloads`",
+        "\"aria-label\":`排序下載內容`"
+      ],
+      [
+        "title:`Sort`",
+        "title:`排序`"
+      ],
+      [
+        "\"aria-label\":`Search downloads`",
+        "\"aria-label\":`搜尋下載內容`"
+      ],
+      [
+        "title:`Search`",
+        "title:`搜尋`"
+      ],
+      [
+        "placeholder:`Find in downloads`",
+        "placeholder:`在下載內容中尋找`"
+      ],
+      [
+        "\"aria-label\":`Filter downloaded songs`",
+        "\"aria-label\":`篩選已下載歌曲`"
+      ],
+      [
+        "\"aria-label\":`Close download search`",
+        "\"aria-label\":`關閉下載搜尋`"
+      ],
+      [
+        "\"aria-label\":`More download actions`",
+        "\"aria-label\":`更多下載操作`"
+      ],
+      [
+        "title:`More`",
+        "title:`更多`"
+      ],
+      [
+        "\"aria-label\":`Downloads views`",
+        "\"aria-label\":`下載檢視模式`"
+      ],
+      [
+        "label:`Songs`",
+        "label:`歌曲`"
+      ],
+      [
+        "label:`Artists`",
+        "label:`藝人`"
+      ],
+      [
+        "label:`Albums`",
+        "label:`專輯`"
+      ],
+      [
+        "children:`Select all`",
+        "children:`全選`"
+      ],
+      [
+        "`Playing ${e.length} next`",
+        "`即將播放 ${e.length} 首`"
+      ],
+      [
+        "children:`Play next`",
+        "children:`下一首播放`"
+      ],
+      [
+        "children:`Remove`",
+        "children:`移除`"
+      ],
+      [
+        "children:`Done`",
+        "children:`完成`"
+      ],
+      [
+        "children:`No Downloaded Songs`",
+        "children:`尚無已下載歌曲`"
+      ],
+      [
+        "children:`Download individual tracks from any ⋯ menu or save an entire album using Download all. Files land in Music/BitChord/songs.`",
+        "children:`可從任何 ⋯ 選單下載單曲，或使用「全部下載」儲存整張專輯。檔案會儲存在 Music/BitChord/songs。`"
+      ],
+      [
+        "children:`Downloads Settings`",
+        "children:`下載設定`"
+      ],
+      [
+        "children:`Scan Folder`",
+        "children:`掃描資料夾`"
+      ],
+      [
+        "\"aria-label\":`Downloaded songs grid`",
+        "\"aria-label\":`已下載歌曲格狀檢視`"
+      ],
+      [
+        "\"aria-label\":`Select ${e.track.title}`",
+        "\"aria-label\":`選取 ${e.track.title}`"
+      ],
+      [
+        "\"aria-label\":`Downloaded songs`",
+        "\"aria-label\":`已下載歌曲`"
+      ],
+      [
+        "children:`Song`",
+        "children:`歌曲`"
+      ],
+      [
+        "children:`Artist`",
+        "children:`藝人`"
+      ],
+      [
+        "children:`Album`",
+        "children:`專輯`"
+      ],
+      [
+        "children:`Time`",
+        "children:`時間`"
+      ],
+      [
+        "title:`Animated song art saved`",
+        "title:`已儲存動態歌曲封面`"
+      ],
+      [
+        "children:`Motion`",
+        "children:`動態`"
+      ],
+      [
+        "\"aria-label\":`Remove ${e.title} downloads`",
+        "\"aria-label\":`移除 ${e.title} 的下載`"
+      ],
+      [
+        "title:`Remove downloaded songs`",
+        "title:`移除已下載歌曲`"
+      ],
+      [
+        "children:`Stored locally in Music/BitChord`",
+        "children:`本機儲存於 Music/BitChord`"
+      ],
+      [
+        "label:`Sort downloads`",
+        "label:`排序下載內容`"
+      ],
+      [
+        "children:`Sort`",
+        "children:`排序`"
+      ],
+      [
+        "label:`Download actions`",
+        "label:`下載操作`"
+      ],
+      [
+        "children:`Scan folder`",
+        "children:`掃描資料夾`"
+      ],
+      [
+        "children:`Open Songs Folder`",
+        "children:`開啟歌曲資料夾`"
+      ],
+      [
+        "children:`Download Settings`",
+        "children:`下載設定`"
+      ],
+      [
+        "children:`Remove All Downloads`",
+        "children:`移除所有下載`"
+      ],
+      [
+        "title:`Remove all downloaded songs?`",
+        "title:`確定要移除所有已下載歌曲？`"
+      ]
+    ],
+    "ListenTogetherPage": [
+      [
+        "title:`Listen Together`",
+        "title:`一起聽 (Listen Together)`"
+      ],
+      [
+        "`Listen Together uses your YouTube Music account for your name and picture in the party. Sign in on music.youtube.com, then come back.`",
+        "`「一起聽」會使用您的 YouTube Music 帳號作為派對中的名稱與頭像。請先於 music.youtube.com 登入後再回來。`"
+      ],
+      [
+        "`Listen to the same music at the same moment with up to five devices. Anyone in the party can play, pause and skip.`",
+        "`最多可與五台裝置同步聆聽同一首音樂。派對中的任何人皆可播放、暫停與切換歌曲。`"
+      ],
+      [
+        "children:`Start a Party`",
+        "children:`建立派對`"
+      ],
+      [
+        "children:`Whatever you’re playing comes with you.`",
+        "children:`目前正在播放的內容會同步帶入派對。`"
+      ],
+      [
+        "children:`Join with a Code`",
+        "children:`使用代碼加入`"
+      ],
+      [
+        "\"aria-label\":`Party code`",
+        "\"aria-label\":`派對代碼`"
+      ],
+      [
+        "children:`Join`",
+        "children:`加入`"
+      ],
+      [
+        "children:`You`",
+        "children:`您的資料`"
+      ],
+      [
+        "children:`Name in parties`",
+        "children:`派對顯示名稱`"
+      ],
+      [
+        "placeholder:`Your YouTube name`",
+        "placeholder:`您的 YouTube 名稱`"
+      ],
+      [
+        "children:`Party server`",
+        "children:`派對伺服器`"
+      ],
+      [
+        "placeholder:`BitChord’s server`",
+        "placeholder:`BitChord 伺服器`"
+      ],
+      [
+        "`Leave the server empty to use BitChord’s. Anyone joining your party uses the server it’s on.`",
+        "`留空即可使用 BitChord 預設伺服器。加入您派對的成員都會連線至此伺服器。`"
+      ],
+      [
+        "children:`Looking up the party…`",
+        "children:`正在尋找派對…`"
+      ],
+      [
+        "`Tap to Join`",
+        "`點擊加入`"
+      ],
+      [
+        "children:` (you)`",
+        "children:`（您）`"
+      ],
+      [
+        "\"aria-label\":`Host`",
+        "\"aria-label\":`主持人`"
+      ],
+      [
+        "title:`Remove from the party`",
+        "title:`移出派對`"
+      ],
+      [
+        "children:`Party`",
+        "children:`派對`"
+      ],
+      [
+        "n?`Copied`:`Copy Invite Link`",
+        "n?`已複製`:`複製邀請連結`"
+      ],
+      [
+        "t.connected?`Connected`:`Reconnecting`",
+        "t.connected?`已連線`:`重新連線中`"
+      ],
+      [
+        "label:`AutoPlay`",
+        "label:`自動播放 (AutoPlay)`"
+      ],
+      [
+        "detail:`Keep the party going with similar music when the queue runs out.`",
+        "detail:`待播清單播完時自動接續播放相似音樂。`"
+      ],
+      [
+        "label:`Only I control the music`",
+        "label:`僅限我控制音樂`"
+      ],
+      [
+        "detail:`Others can listen but not play, pause, skip or change the queue.`",
+        "detail:`其他成員只能聆聽，無法播放、暫停、切歌或更改待播清單。`"
+      ],
+      [
+        "`The host controls the music in this party. You can still pause your own device.`",
+        "`此派對由主持人控制音樂，您仍可暫停自己裝置的播放。`"
+      ],
+      [
+        "children:`Activity`",
+        "children:`動態紀錄`"
+      ]
+    ],
+    "FullScreenPlayer": [
+      [
+        "`Auto (${f})`",
+        "`自動 (${f})`"
+      ],
+      [
+        "\"aria-label\":`Shuffle`",
+        "\"aria-label\":`隨機播放`"
+      ],
+      [
+        "\"aria-label\":`Previous`",
+        "\"aria-label\":`上一首`"
+      ],
+      [
+        "\"aria-label\":i?`Loading`:t?`Pause`:`Play`",
+        "\"aria-label\":i?`載入中`:t?`暫停`:`播放`"
+      ],
+      [
+        "\"aria-label\":`Next`",
+        "\"aria-label\":`下一首`"
+      ],
+      [
+        "\"aria-label\":s===`one`?`Repeat one`:s===`all`?`Repeat all`:`Repeat`",
+        "\"aria-label\":s===`one`?`單曲循環`:s===`all`?`全部循環`:`重複播放`"
+      ],
+      [
+        "\"aria-label\":`Now Playing`",
+        "\"aria-label\":`正在播放`"
+      ],
+      [
+        "title:`Slide down or click to minimize`",
+        "title:`向下滑動或點擊以最小化`"
+      ],
+      [
+        "\"aria-label\":`Close`",
+        "\"aria-label\":`關閉`"
+      ],
+      [
+        "\"aria-label\":k?`Exit full screen`:`Enter full screen`",
+        "\"aria-label\":k?`離開全螢幕`:`進入全螢幕`"
+      ],
+      [
+        "\"aria-label\":`Player`",
+        "\"aria-label\":`播放器`"
+      ],
+      [
+        "\"aria-label\":`Lyrics`",
+        "\"aria-label\":`歌詞`"
+      ],
+      [
+        "\"aria-label\":`Up Next`",
+        "\"aria-label\":`待播清單`"
+      ]
+    ],
+    "Menu": [
+      [
+        "Error(`The extension is not installed`)",
+        "Error(`尚未安裝瀏覽器擴充功能`)"
+      ],
+      [
+        "label:`Disconnect`",
+        "label:`中斷連線`"
+      ],
+      [
+        "label:`Sign In Again`",
+        "label:`重新登入`"
+      ],
+      [
+        "`Checking…`",
+        "`檢查中…`"
+      ],
+      [
+        ":`Retry`",
+        ":`重試`"
+      ],
+      [
+        "label:`Connect`",
+        "label:`連線`"
+      ],
+      [
+        "label:`Sign In`",
+        "label:`登入`"
+      ],
+      [
+        "Error(`The BitChord extension is not installed`)",
+        "Error(`尚未安裝 BitChord 瀏覽器擴充功能`)"
+      ]
+    ],
+    "LyricsPanel": [
+      [
+        "\"Switch Lyrics Source\"",
+        "\"切換歌詞來源\""
+      ],
+      [
+        "\"Switch lyrics source\"",
+        "\"切換歌詞來源\""
+      ],
+      [
+        "`Vocal level`",
+        "`人聲音量`"
+      ],
+      [
+        "`Getting the vocals ready`",
+        "`正在準備分離人聲`"
+      ],
+      [
+        "`Stop singing along`",
+        "`關閉伴唱模式`"
+      ],
+      [
+        "`Sing along: turn the vocals down`",
+        "`伴唱模式：降低人聲音量`"
+      ],
+      [
+        "`Karaoke couldn’t read this song.`",
+        "`卡拉 OK (Karaoke) 無法處理此歌曲。`"
+      ],
+      [
+        "`Automix and crossfade are stopped while Karaoke is on.`",
+        "`開啟卡拉 OK (Karaoke) 時會暫停自動混音 (Automix) 與淡入淡出 (Crossfade)。`"
+      ]
+    ],
+    "SettingsPage": [
+      [
+        "title:`BitChord ${e}`",
+        "title:`BitChord ${e}`"
+      ],
+      [
+        "`Looking up what changed in this version…`",
+        "`正在查詢此版本的更新內容…`"
+      ],
+      [
+        "`What’s new in this version.`",
+        "`此版本的最新功能與更新。`"
+      ],
+      [
+        "`No release notes found for this version.`",
+        "`找不到此版本的發行說明。`"
+      ],
+      [
+        "children:`Open on GitHub`",
+        "children:`在 GitHub 上開啟`"
+      ],
+      [
+        "children:`Done`",
+        "children:`完成`"
+      ],
+      [
+        "title:`Addons`",
+        "title:`擴充來源 (Addons)`"
+      ],
+      [
+        "title:`Connect to Phone`",
+        "title:`連線至手機`"
+      ],
+      [
+        "label:`Developer`",
+        "label:`開發者`"
+      ],
+      [
+        "label:`Website`",
+        "label:`官方網站`"
+      ],
+      [
+        "title:`Settings`",
+        "title:`設定`"
+      ],
+      [
+        "placeholder:`Search settings`",
+        "placeholder:`搜尋設定`"
+      ],
+      [
+        "\"aria-label\":`Search settings`",
+        "\"aria-label\":`搜尋設定`"
+      ],
+      [
+        "\"aria-label\":`Clear`",
+        "\"aria-label\":`清除`"
+      ],
+      [
+        "children:`Accounts`",
+        "children:`帳號與整合`"
+      ],
+      [
+        "title:`Account & Integrations`",
+        "title:`帳號與整合`"
+      ],
+      [
+        "title:`Listen Together`",
+        "title:`一起聽 (Listen Together)`"
+      ],
+      [
+        "title:`Downloads`",
+        "title:`下載`"
+      ],
+      [
+        "title:`Playback`",
+        "title:`播放`"
+      ],
+      [
+        "title:`Content Preference`",
+        "title:`內容偏好`"
+      ],
+      [
+        "title:`Appearance`",
+        "title:`外觀`"
+      ],
+      [
+        "title:`Desktop`",
+        "title:`桌面設定`"
+      ],
+      [
+        "title:`What’s new in this version`",
+        "title:`此版本更新內容`"
+      ],
+      [
+        "children:`BitChord Desktop`",
+        "children:`BitChord 桌面版`"
+      ],
+      [
+        "children:`~YouTube Music & Listen Together Backend`",
+        "children:`~YouTube Music 與一起聽後端服務`"
+      ],
+      [
+        "e.length===0?`None`:n===1?`1 on`:`${n} on`",
+        "e.length===0?`尚未新增`:n===1?`已啟用 1 個`:`已啟用 ${n} 個`"
+      ],
+      [
+        "`Connected to ${t.map(e=>e.name).join(`, `)}`",
+        "`已連線至 ${t.map(e=>e.name).join(`、`)}`"
+      ],
+      [
+        "`Play on your phone over Wi-Fi, hotspot or USB`",
+        "`透過 Wi-Fi、熱點或 USB 在手機上播放`"
+      ],
+      [
+        ":`Off`;return(0,F.jsx)(U,{to:`/settings/connect`",
+        ":`關閉`;return(0,F.jsx)(U,{to:`/settings/connect`"
+      ],
+      [
+        "`Menu bar`:`System tray`",
+        "`選單列`:`系統匣`"
+      ],
+      [
+        "value:`YouTube Music, Spotify, Discord and more`",
+        "value:`YouTube Music、Spotify、Discord 等`"
+      ],
+      [
+        "value:e.code?`In party ${e.code}`:`Listen in sync with friends`",
+        "value:e.code?`派對中 ${e.code}`:`與好友同步聽音樂`"
+      ],
+      [
+        "value:`Offline playback`",
+        "value:`離線播放`"
+      ],
+      [
+        "value:`Autoplay, crossfade, Automix, Karaoke`",
+        "value:`自動播放、淡入淡出、自動混音、卡拉 OK`"
+      ],
+      [
+        "value:`Music-only playback`",
+        "value:`優先純音樂播放`"
+      ],
+      [
+        "value:`Theme and artwork`",
+        "value:`主題與動態封面`"
+      ],
+      [
+        "`No settings match “`",
+        "`找不到符合「`"
+      ],
+      [
+        "g=h(`Accounts`)||h(`Account & Integrations`)",
+        "g=h(`Accounts`)||h(`Account & Integrations`)||h(`帳號`)||h(`整合`)"
+      ],
+      [
+        "h(`Listen Together`)",
+        "(h(`Listen Together`)||h(`一起聽`))"
+      ],
+      [
+        "(h(`Addons`)||h(`Sources`))",
+        "(h(`Addons`)||h(`Sources`)||h(`擴充來源`))"
+      ],
+      [
+        "(h(`Desktop`)||h(`Tray`)||h(`Menu Bar`))",
+        "(h(`Desktop`)||h(`Tray`)||h(`Menu Bar`)||h(`桌面`)||h(`系統匣`))"
+      ],
+      [
+        "h(`Playback`)",
+        "(h(`Playback`)||h(`播放`))"
+      ],
+      [
+        "[`Downloads`,`Content Preference`,`Appearance`]",
+        "[`Downloads`,`Content Preference`,`Appearance`,`下載`,`內容偏好`,`外觀`]"
+      ],
+      [
+        "h(`Connect to Phone`)",
+        "(h(`Connect to Phone`)||h(`連線至手機`)||h(`手機`))"
+      ]
+    ],
+    "AccountSettingsPage": [
+      [
+        "`Checking…`",
+        "`檢查中…`"
+      ],
+      [
+        "`Needs the extension`",
+        "`需要瀏覽器擴充功能`"
+      ],
+      [
+        "`Signed in`",
+        "`已登入`"
+      ],
+      [
+        "`Disconnected`",
+        "`已中斷連線`"
+      ],
+      [
+        "`Not signed in`",
+        "`未登入`"
+      ],
+      [
+        "`On`",
+        "`開啟`"
+      ],
+      [
+        "`Off`",
+        "`關閉`"
+      ],
+      [
+        "`Not connected`",
+        "`未連線`"
+      ],
+      [
+        "title:`Account & Integrations`",
+        "title:`帳號與整合`"
+      ],
+      [
+        "`Scrobbling`",
+        "`聽歌紀錄同步 (Scrobbling)`"
+      ],
+      [
+        "`BitChord Extension`",
+        "`BitChord 瀏覽器擴充功能`"
+      ],
+      [
+        "`Not installed`",
+        "`尚未安裝`"
+      ],
+      [
+        "`Share Listening Activity to YouTube`",
+        "`將聆聽紀錄同步至 YouTube`"
+      ],
+      [
+        "`Update the BitChord extension to share: this version can’t send plays to YouTube.`",
+        "`請更新 BitChord 瀏覽器擴充功能以進行分享：此版本無法傳送播放紀錄至 YouTube。`"
+      ],
+      [
+        "`Songs you play here go to your YouTube Music history and shape its recommendations.`",
+        "`您在此播放的歌曲會同步至 YouTube Music 觀看紀錄並影響個人化推薦。`"
+      ],
+      [
+        "`YouTube Premium Audio`",
+        "`YouTube Premium 高音質音訊`"
+      ],
+      [
+        "`I have Premium: stream the higher-quality ~256 kbps Opus instead of the standard 160 kbps. Applies from the next song.`",
+        "`我擁有 Premium 會員：串流播放較高音質的 ~256 kbps Opus，而非標準 160 kbps（下一首歌曲起生效）。`"
+      ]
+    ],
+    "AddonsPage": [
+      [
+        "title:`Addons`",
+        "title:`擴充來源 (Addons)`"
+      ],
+      [
+        "label:`Play From Addons`",
+        "label:`從擴充來源 (Addons) 播放`"
+      ],
+      [
+        "detail:`When an addon has a song, play it from there, in the best quality it offers. YouTube Music plays the rest.`",
+        "detail:`當擴充來源擁有該歌曲時，優先以最高可用音質播放；其餘歌曲由 YouTube Music 播放。`"
+      ],
+      [
+        "label:`Direct Source Stream`",
+        "label:`直接來源串流 (Direct Source Stream)`"
+      ],
+      [
+        "`Off while you’re in a Listen Together party.`",
+        "`在「一起聽」派對期間會自動停用。`"
+      ],
+      [
+        "`Wait for your addons before a song starts, so it plays from one from the first note. Off, a song starts on whichever answers first, and a better copy takes over mid-song.`",
+        "`播放前先等待擴充來源回應，確保從第一個音符就使用擴充來源播放；關閉時會由最快回應的來源先播放，若有更高音質版本再於中途無縫切換。`"
+      ],
+      [
+        "children:`Track Length Tolerance`",
+        "children:`曲目長度容許誤差`"
+      ],
+      [
+        "label:`Track length tolerance`",
+        "label:`曲目長度容許誤差`"
+      ],
+      [
+        "`How far an addon’s copy may run from the song’s length and still count as the same recording. Larger accepts more matches; smaller is stricter. The default is `",
+        "`擴充來源的音檔長度與原曲差異多少秒內仍視為同一首曲目。數值越大越寬鬆，越小越嚴格；預設為 `"
+      ],
+      [
+        "` seconds. When a song plays from YouTube, the addons keep looking, and a lossless copy, or one clearly better than YouTube’s, takes over. Upgrade Quality and Revert to Original in the song’s menu do it by hand.`",
+        "` 秒。當歌曲由 YouTube 播放時，系統仍會持續尋找擴充來源，若找到無損 (Lossless) 或明顯優於 YouTube 的版本將會自動切換；您也可在歌曲選單手動執行「提升音質」或「還原為原始版本」。`"
+      ],
+      [
+        "children:`Your Addons`",
+        "children:`您的擴充來源`"
+      ],
+      [
+        "`An addon is a server you host or were given a link to. BitChord asks it for songs over plain HTTP; no code is downloaded or run. Addons are asked in this order, before YouTube Music.`",
+        "`擴充來源是您自架或他人分享連結的伺服器。BitChord 僅透過純 HTTP 向其查詢歌曲，不會下載或執行任何程式碼。查詢將依下方順序在 YouTube Music 之前進行。`"
+      ],
+      [
+        "`Addons are available in the BitChord desktop app and the Android app.`",
+        "`擴充來源 (Addons) 僅於 BitChord 桌面版與 Android 應用程式提供。`"
+      ],
+      [
+        "`Checking…`",
+        "`檢查中…`"
+      ],
+      [
+        "`Working · ${e.detail}`",
+        "`運作正常 · ${e.detail}`"
+      ],
+      [
+        "`Working`",
+        "`運作正常`"
+      ],
+      [
+        "`Not answering: ${e.reason}`",
+        "`無回應：${e.reason}`"
+      ],
+      [
+        "`Off`",
+        "`停用`"
+      ],
+      [
+        "`Asks for BitChord verification`",
+        "`要求 BitChord 驗證`"
+      ],
+      [
+        "\"aria-label\":`Ask it earlier`",
+        "\"aria-label\":`上移順序`"
+      ],
+      [
+        "\"aria-label\":`Ask it later`",
+        "\"aria-label\":`下移順序`"
+      ],
+      [
+        "\"aria-label\":`Remove ${y(e)}`",
+        "\"aria-label\":`移除 ${y(e)}`"
+      ],
+      [
+        "\"aria-label\":`Use ${y(e)}`",
+        "\"aria-label\":`啟用 ${y(e)}`"
+      ],
+      [
+        "title:`Remove ${y(e)}?`",
+        "title:`確定要移除 ${y(e)}？`"
+      ],
+      [
+        "children:`BitChord stops asking it for songs. You can add it again with its URL.`",
+        "children:`BitChord 將不再向此來源查詢歌曲。您隨時可透過網址重新加入。`"
+      ],
+      [
+        "children:`Add an Addon`",
+        "children:`新增擴充來源`"
+      ],
+      [
+        "children:`Point BitChord at an addon server you host or were given a link to`",
+        "children:`指向您自架或獲得連結的擴充來源伺服器`"
+      ],
+      [
+        "title:`Add an Addon`",
+        "title:`新增擴充來源`"
+      ],
+      [
+        "description:`Paste the addon’s URL, either its root or its manifest.json. BitChord reads what it can search and stream, then asks it for tracks over plain HTTP.`",
+        "description:`請貼上擴充來源的網址（根目錄或 manifest.json）。BitChord 會讀取其支援的搜尋與串流功能，並透過純 HTTP 請求曲目。`"
+      ],
+      [
+        "children:`Cancel`",
+        "children:`取消`"
+      ]
+    ],
+    "AppearanceSettingsPage": [
+      [
+        "label:`Dark`",
+        "label:`深色`"
+      ],
+      [
+        "label:`System`",
+        "label:`跟隨系統`"
+      ],
+      [
+        "label:`Light`",
+        "label:`淺色`"
+      ],
+      [
+        "label:`Simple`",
+        "label:`簡約`"
+      ],
+      [
+        "label:`Glassy`",
+        "label:`毛玻璃`"
+      ],
+      [
+        "label:`Auto`",
+        "label:`自動`"
+      ],
+      [
+        "label:`High`",
+        "label:`高畫質`"
+      ],
+      [
+        "label:`Low`",
+        "label:`低畫質`"
+      ],
+      [
+        "`Enter a valid http:// or https:// URL.`",
+        "`請輸入有效的 http:// 或 https:// 網址。`"
+      ],
+      [
+        "`Connected`",
+        "`已連線`"
+      ],
+      [
+        "`Could not reach the API at that URL`",
+        "`無法連線至該網址的 API`"
+      ],
+      [
+        "label:`Artist Signatures`",
+        "label:`藝人簽名`"
+      ],
+      [
+        "detail:`Shows a handwritten signature when Apple Music has no title logo.`",
+        "detail:`當 Apple Music 沒有標題標誌時顯示手寫藝人簽名。`"
+      ],
+      [
+        "\"aria-label\":`Signature API URL`",
+        "\"aria-label\":`簽名 API 網址`"
+      ],
+      [
+        "`Testing…`",
+        "`測試中…`"
+      ],
+      [
+        ":`Test`",
+        ":`測試`"
+      ],
+      [
+        "children:`Save`",
+        "children:`儲存`"
+      ],
+      [
+        "children:`Remove`",
+        "children:`移除`"
+      ],
+      [
+        "title:`Appearance`",
+        "title:`外觀`"
+      ],
+      [
+        "children:`Theme`",
+        "children:`主題`"
+      ],
+      [
+        "label:`Theme`",
+        "label:`主題`"
+      ],
+      [
+        "children:`Animated Artwork Quality`",
+        "children:`動態封面畫質`"
+      ],
+      [
+        "`Auto adjusts to your connection speed; High uses max quality with fallback.`",
+        "`「自動」會依網路速度調整；「高畫質」則優先使用最高畫質並提供備援。`"
+      ],
+      [
+        "label:`Animated Artwork Quality`",
+        "label:`動態封面畫質`"
+      ],
+      [
+        "children:`Full Screen Theme`",
+        "children:`全螢幕播放器風格`"
+      ],
+      [
+        "label:`Full Screen Theme`",
+        "label:`全螢幕播放器風格`"
+      ],
+      [
+        "children:`Lyric Sources Access`",
+        "children:`歌詞來源存取權限`"
+      ],
+      [
+        "children:`Needs the extension`",
+        "children:`需要瀏覽器擴充功能`"
+      ],
+      [
+        "children:`Lyric Sources`",
+        "children:`歌詞來源`"
+      ],
+      [
+        "children:`Order and enabled providers`",
+        "children:`來源順序與啟用項目`"
+      ],
+      [
+        "label:`Prefer syllable timing`",
+        "label:`優先使用逐字時間軸`"
+      ],
+      [
+        "detail:`Keep looking past a line-timed answer for a word-timed one.`",
+        "detail:`即使已有逐行歌詞，仍繼續尋找逐字同步的時間軸版本。`"
+      ]
+    ],
+    "AutomixWarning": [
+      [
+        "`Automix Uses More Memory`",
+        "`自動混音 (Automix) 會使用較多記憶體`"
+      ],
+      [
+        "`Turn On Automix`",
+        "`開啟自動混音 (Automix)`"
+      ],
+      [
+        "`Automix listens to each new song with on-device models to find its beats, key and vocals. While it does, for about a minute each time a new song comes up, BitChord can use up to around 1 GB of memory.`",
+        "`自動混音 (Automix) 會透過本機 AI 模型分析每首新歌曲的節拍、調性與人聲。分析期間（每首新歌約一分鐘）BitChord 可能會使用高達約 1 GB 的記憶體。`"
+      ],
+      [
+        "`The rest of the time it uses no more than usual. On a computer with little memory free, other apps may slow down meanwhile.`",
+        "`其餘時間的記憶體用量與平時相同。若電腦可用記憶體較少，分析期間其他應用程式可能會稍有變慢。`"
+      ]
+    ],
+    "ConnectSettingsPage": [
+      [
+        "title:`Connect to Phone`",
+        "title:`連線至手機`"
+      ],
+      [
+        "label:`Find Phones on This Network`",
+        "label:`在此網路上搜尋手機`"
+      ],
+      [
+        "detail:`Play on BitChord for Android over the same Wi-Fi or Ethernet, the phone's hotspot, or USB tethering. Only phones you pair can be controlled.`",
+        "detail:`透過同一個 Wi-Fi 或有線網路、手機熱點或 USB 網路共用，在 BitChord for Android 上播放。僅能控制您已配對的手機。`"
+      ],
+      [
+        "children:`Name`",
+        "children:`裝置名稱`"
+      ],
+      [
+        "children:`What phones call this computer.`",
+        "children:`手機端顯示此電腦的名稱。`"
+      ],
+      [
+        "children:`Show As`",
+        "children:`裝置圖示`"
+      ],
+      [
+        "children:`The icon phones show for it.`",
+        "children:`手機端顯示此電腦的圖示類型。`"
+      ],
+      [
+        "children:`Your Phones`",
+        "children:`您的手機`"
+      ],
+      [
+        "children:`No phones paired yet`",
+        "children:`尚未配對任何手機`"
+      ],
+      [
+        "children:`Open BitChord on your phone on this network, then pair it below.`",
+        "children:`請在同一網路下的手機開啟 BitChord，然後於下方進行配對。`"
+      ],
+      [
+        "children:`Phones on This Network`",
+        "children:`此網路上的手機`"
+      ],
+      [
+        "children:`Pair`",
+        "children:`配對`"
+      ],
+      [
+        "children:`Forget`",
+        "children:`忘記此裝置`"
+      ],
+      [
+        "children:`Phone only`",
+        "children:`僅限手機`"
+      ],
+      [
+        "children:`Added`",
+        "children:`已加入`"
+      ]
+    ],
+    "ContentSettingsPage": [
+      [
+        "title:`Content Preference`",
+        "title:`內容偏好`"
+      ],
+      [
+        "label:`Prefer Music Only`",
+        "label:`優先播放純音樂版本`"
+      ],
+      [
+        "detail:`Music videos play their catalogue song, without the picture. Off in Listen Together, where everyone hears the same cut.`",
+        "detail:`音樂影片將改播對應的純音軌版本（不顯示畫面）。在「一起聽」派對期間會停用，以確保所有人聽到相同版本。`"
+      ]
+    ],
+    "DesktopSettingsPage": [
+      [
+        "title:`Desktop`",
+        "title:`桌面設定`"
+      ],
+      [
+        "`Keep in Menu Bar When Closed`",
+        "`關閉視窗時保留在選單列`"
+      ],
+      [
+        "`Keep in System Tray When Closed`",
+        "`關閉視窗時縮至系統匣`"
+      ],
+      [
+        "`Closing the window keeps the music playing. Quit from the menu bar icon or with ⌘Q.`",
+        "`關閉視窗時會繼續播放音樂。可從選單列圖示或按 ⌘Q 結束程式。`"
+      ],
+      [
+        "`Closing the window keeps the music playing. Quit from the tray icon.`",
+        "`關閉視窗時會繼續播放音樂。若要完全結束請從系統匣圖示關閉。`"
+      ]
+    ],
+    "DiscordSettingsPage": [
+      [
+        "title:`Discord`",
+        "title:`Discord`"
+      ],
+      [
+        "children:`Account`",
+        "children:`帳號`"
+      ],
+      [
+        "`Connect opens discord.com in a BitChord window and reads your session there, once you’re signed in.`",
+        "`點擊連線會在 BitChord 視窗中開啟 discord.com，並在您登入後讀取連線工作階段。`"
+      ],
+      [
+        "`Connect opens a page from the extension that reads your Discord session from a discord.com tab. The web player never sees it.`",
+        "`點擊連線會透過擴充功能從 discord.com 分頁讀取您的 Discord 工作階段，網頁播放器不會接觸該資料。`"
+      ],
+      [
+        "`This uses your account’s own token, which Discord’s terms don’t allow.`",
+        "`此功能會使用您帳號本身的權杖 (Token)，Discord 服務條款並不允許此做法。`"
+      ],
+      [
+        "children:`Presence`",
+        "children:`動態狀態 (Presence)`"
+      ]
+    ],
+    "DownloadsSettingsPage": [
+      [
+        "label:`Auto`",
+        "label:`自動`"
+      ],
+      [
+        "label:`Lossless (addons)`",
+        "label:`無損音質 (擴充來源)`"
+      ],
+      [
+        "label:`High (YouTube)`",
+        "label:`高音質 (YouTube)`"
+      ],
+      [
+        "label:`Standard (~128 kbps)`",
+        "label:`標準音質 (~128 kbps)`"
+      ],
+      [
+        "`Uses a download-capable addon when available, or falls back to YouTube M4A.`",
+        "`若有支援下載的擴充來源 (Addons) 則優先使用，否則改用 YouTube M4A。`"
+      ],
+      [
+        "`Requests lossless FLAC/ALAC from addons first, falling back to YouTube M4A.`",
+        "`優先向擴充來源請求無損 FLAC/ALAC，找不到時改用 YouTube M4A。`"
+      ],
+      [
+        "`Saves YouTube’s highest-bitrate M4A audio without asking addons.`",
+        "`直接儲存 YouTube 最高位元率的 M4A 音訊，不詢問擴充來源。`"
+      ],
+      [
+        "`Saves smaller ~128 kbps YouTube M4A files without asking addons.`",
+        "`直接儲存檔案較小的 ~128 kbps YouTube M4A，不詢問擴充來源。`"
+      ],
+      [
+        "title:`Downloads`",
+        "title:`下載`"
+      ],
+      [
+        "children:`Download Quality`",
+        "children:`下載音質`"
+      ],
+      [
+        "label:`Download Quality`",
+        "label:`下載音質`"
+      ],
+      [
+        "label:`Download Lyrics with Songs`",
+        "label:`下載歌曲時一併儲存歌詞`"
+      ],
+      [
+        "detail:`Save synced lyrics alongside downloaded songs in BitChord/lyrics and embed lyrics tags.`",
+        "detail:`將同步歌詞儲存至 BitChord/lyrics 資料夾，並內嵌歌詞標籤至音訊檔中。`"
+      ],
+      [
+        "label:`Download animated song art`",
+        "label:`下載動態歌曲封面`"
+      ],
+      [
+        "detail:`Save Apple Music or Spotify motion artwork alongside downloaded songs in BitChord/thumbnails.`",
+        "detail:`將 Apple Music 或 Spotify 的動態封面儲存至 BitChord/thumbnails 資料夾。`"
+      ]
+    ],
+    "ExtensionPage": [
+      [
+        "title:`Download for Chrome`",
+        "title:`下載 Chrome 版`"
+      ],
+      [
+        "detail:`Chrome, Edge, Brave and other Chromium browsers`",
+        "detail:`適用於 Chrome、Edge、Brave 與其他 Chromium 核心瀏覽器`"
+      ],
+      [
+        "`Open chrome://extensions and turn on Developer mode.`",
+        "`開啟 chrome://extensions 並開啟「開發人員模式」。`"
+      ],
+      [
+        "`Choose Load unpacked and select that folder.`",
+        "`點擊「載入未封裝項目」並選擇該資料夾。`"
+      ],
+      [
+        "`Come back to this page: the status above turns to Installed.`",
+        "`回到此頁面後，上方的狀態即會顯示為「已安裝」。`"
+      ],
+      [
+        "`In chrome://extensions, choose Load unpacked and select that folder. It has the same ID, so it takes the old one’s place and keeps your settings.`",
+        "`在 chrome://extensions 中選擇「載入未封裝項目」並選取該資料夾。由於擴充功能 ID 相同，將會直接覆蓋舊版並保留您的設定。`"
+      ],
+      [
+        "`Delete the old folder, then come back to this page: the version above updates on its own.`",
+        "`刪除舊資料夾後回到此頁面，上方顯示的版本號會自動更新。`"
+      ],
+      [
+        "title:`Download for Firefox`",
+        "title:`下載 Firefox 版`"
+      ],
+      [
+        "detail:`Firefox 128 or newer`",
+        "detail:`適用於 Firefox 128 或更新版本`"
+      ],
+      [
+        "`Open about:debugging#/runtime/this-firefox and choose Load Temporary Add-on.`",
+        "`開啟 about:debugging#/runtime/this-firefox 並選擇「載入暫時附加元件」。`"
+      ],
+      [
+        "`Select manifest.json inside that folder.`",
+        "`選擇該資料夾內的 manifest.json。`"
+      ],
+      [
+        "`Firefox removes temporary add-ons when it quits; a signed version is coming.`",
+        "`Firefox 關閉時會移除暫時附加元件；已簽署的正式版本即將推出。`"
+      ],
+      [
+        "`In about:debugging, choose Load Temporary Add-on and select manifest.json in the new folder.`",
+        "`在 about:debugging 中選擇「載入暫時附加元件」，並選取新資料夾內的 manifest.json。`"
+      ],
+      [
+        "`Come back to this page: the version above updates on its own.`",
+        "`回到此頁面後，上方的版本號會自動更新。`"
+      ],
+      [
+        "`Playback ready · not signed in`",
+        "`可正常播放 · 未登入`"
+      ],
+      [
+        "`Not connected`",
+        "`未連線`"
+      ],
+      [
+        "`Off`",
+        "`關閉`"
+      ],
+      [
+        "`Signed in as ${r.name}`",
+        "`已登入為 ${r.name}`"
+      ],
+      [
+        "`Signed in · no account could be read`",
+        "`已登入 · 無法讀取帳號資訊`"
+      ],
+      [
+        "`Disconnected`",
+        "`已中斷連線`"
+      ],
+      [
+        "`Checking…`",
+        "`檢查中…`"
+      ],
+      [
+        "`Needs the extension`",
+        "`需要瀏覽器擴充功能`"
+      ],
+      [
+        "`Not available in this version yet`",
+        "`此版本尚未提供`"
+      ],
+      [
+        "title:`BitChord Extension`",
+        "title:`BitChord 瀏覽器擴充功能`"
+      ],
+      [
+        "children:`Status`",
+        "children:`狀態`"
+      ],
+      [
+        "`Not installed`",
+        "`尚未安裝`"
+      ],
+      [
+        "`Installed · v`",
+        "`已安裝 · v`"
+      ],
+      [
+        "children:`Latest`",
+        "children:`最新版本`"
+      ],
+      [
+        "children:`Connection`",
+        "children:`連線狀態`"
+      ],
+      [
+        "`The extension does the networking and sign-in work a web page isn’t allowed to do. Addons and most lyric providers work without it.`",
+        "`瀏覽器擴充功能負責處理網頁無法直接執行的網路連線與帳號登入作業。擴充來源 (Addons) 與多數歌詞來源不需此擴充功能即可運作。`"
+      ],
+      [
+        "children:`Get the extension`",
+        "children:`取得擴充功能`"
+      ],
+      [
+        "`Pick your browser to download the extension and see how to install it.`",
+        "`請選擇您的瀏覽器以下載擴充功能並查看安裝步驟。`"
+      ],
+      [
+        "children:`Integrations`",
+        "children:`整合項目`"
+      ],
+      [
+        "`Sign-ins stay inside the extension: this page only ever sees results, never your cookies or tokens.`",
+        "`登入狀態僅保留於擴充功能內部：此頁面只會接收結果，絕不會取得您的 Cookie 或權杖 (Token)。`"
+      ],
+      [
+        "children:`Settings`",
+        "children:`設定`"
+      ]
+    ],
+    "IntegrationSettings": [
+      [
+        "children:`Allow`",
+        "children:`允許`"
+      ],
+      [
+        "label:`Artist Art`",
+        "label:`藝人視覺圖片`"
+      ],
+      [
+        "detail:`Artist pages take Apple Music’s photo, logo and colour.`",
+        "detail:`藝人頁面採用 Apple Music 的藝人照片、標誌與代表色。`"
+      ],
+      [
+        "label:`Animated Artwork`",
+        "label:`動態專輯封面`"
+      ],
+      [
+        "detail:`Apple Music’s moving covers in the full-screen player and on album pages. Not on metered connections or with reduced motion.`",
+        "detail:`在全螢幕播放器與專輯頁面顯示 Apple Music 動態封面（計量付費連線或開啟「減少動態效果」時停用）。`"
+      ],
+      [
+        "label:`Spotify Canvas`",
+        "label:`Spotify 動態畫布 (Canvas)`"
+      ],
+      [
+        "detail:`Spotify’s looping clip behind the lyrics. Not on metered connections or with reduced motion.`",
+        "detail:`在歌詞背景顯示 Spotify 循環短片（計量付費連線或開啟「減少動態效果」時停用）。`"
+      ],
+      [
+        "label:`Listening to`",
+        "label:`正在聆聽`"
+      ],
+      [
+        "label:`Playing`",
+        "label:`正在遊玩`"
+      ],
+      [
+        "label:`Watching`",
+        "label:`正在觀看`"
+      ],
+      [
+        "label:`Competing in`",
+        "label:`正在競爭`"
+      ],
+      [
+        "label:`Online`",
+        "label:`線上`"
+      ],
+      [
+        "label:`Idle`",
+        "label:`閒置`"
+      ],
+      [
+        "label:`Do Not Disturb`",
+        "label:`請勿打擾`"
+      ],
+      [
+        "label:`Invisible`",
+        "label:`隱形`"
+      ],
+      [
+        "label:`Show what you’re playing`",
+        "label:`顯示正在播放的內容`"
+      ],
+      [
+        "children:`Activity`",
+        "children:`活動狀態`"
+      ],
+      [
+        "label:`Activity`",
+        "label:`活動狀態`"
+      ],
+      [
+        "children:`Name`",
+        "children:`顯示名稱`"
+      ],
+      [
+        "children:`Status`",
+        "children:`線上狀態`"
+      ],
+      [
+        "label:`Status`",
+        "label:`線上狀態`"
+      ],
+      [
+        "label:`Lead with the song`",
+        "label:`優先顯示歌曲名稱`"
+      ],
+      [
+        "detail:`Member lists show the song title instead of the artist.`",
+        "detail:`成員列表優先顯示歌曲名稱，而非藝人名稱。`"
+      ],
+      [
+        "label:`Show audio quality`",
+        "label:`顯示音訊品質`"
+      ],
+      [
+        "detail:`Hi-Res, lossless and Dolby specs on the presence card`",
+        "detail:`在動態狀態卡片上顯示高解析 (Hi-Res)、無損 (Lossless) 與 Dolby 規格`"
+      ],
+      [
+        "label:`Listen button`",
+        "label:`聆聽按鈕`"
+      ],
+      [
+        "children:`Listen button text`",
+        "children:`聆聽按鈕文字`"
+      ],
+      [
+        "placeholder:`Listen on YouTube Music`",
+        "placeholder:`在 YouTube Music 上聆聽`"
+      ],
+      [
+        "label:`BitChord button`",
+        "label:`BitChord 按鈕`"
+      ],
+      [
+        "children:`BitChord button text`",
+        "children:`BitChord 按鈕文字`"
+      ],
+      [
+        "placeholder:`Visit BitChord`",
+        "placeholder:`造訪 BitChord`"
+      ]
+    ],
+    "LyricsSettings": [
+      [
+        "\"aria-label\":`Lyric settings`",
+        "\"aria-label\":`歌詞設定`"
+      ],
+      [
+        "children:`Lyric Sources`",
+        "children:`歌詞來源`"
+      ],
+      [
+        "`Close`",
+        "`關閉`"
+      ],
+      [
+        "children:`Providers`",
+        "children:`來源提供者`"
+      ],
+      [
+        "`Asked all at once; the first in this order with word-timed lyrics wins.`",
+        "`會同時向所有啟用的來源查詢，並依此順序優先採用提供逐字時間軸的版本。`"
+      ],
+      [
+        "children:`Extension access`",
+        "children:`擴充功能權限`"
+      ],
+      [
+        "`KuGou and Genius need the BitChord extension.`",
+        "`酷狗音樂 (KuGou) 與 Genius 需要 BitChord 瀏覽器擴充功能。`"
+      ],
+      [
+        "`KuGou and Genius don’t let web pages ask them directly. Allow the extension to, once.`",
+        "`酷狗音樂與 Genius 不允許網頁直接請求資料，請允許擴充功能代為存取一次。`"
+      ],
+      [
+        "children:`Allow`",
+        "children:`允許`"
+      ],
+      [
+        "`All providers are reachable.`",
+        "`所有歌詞來源皆可正常連線。`"
+      ],
+      [
+        "`Restore Defaults`",
+        "`恢復預設值`"
+      ]
+    ],
+    "PlaybackSettingsPage": [
+      [
+        "label:`Karaoke`",
+        "label:`卡拉 OK (Karaoke)`"
+      ],
+      [
+        "detail:`A mic in the lyrics turns the vocals down on any song.`",
+        "detail:`點擊歌詞面板中的麥克風圖示，即可降低任何歌曲的人聲音量。`"
+      ],
+      [
+        "title:`Turn On Karaoke?`",
+        "title:`要開啟卡拉 OK (Karaoke) 嗎？`"
+      ],
+      [
+        "`Turn On`",
+        "`開啟`"
+      ],
+      [
+        "`Automix stops while Karaoke is on. Karaoke separates the vocals of each song on this computer as it plays, so it keeps the processor busy, and it may not keep up on older or low-power computers.`",
+        "`開啟卡拉 OK 時會暫停自動混音 (Automix)。卡拉 OK 會在播放時於本機即時分離人聲，CPU 負載較高，在較舊或低功耗的電腦上可能會出現延遲。`"
+      ],
+      [
+        "`Couldn’t download the models. Check your connection and retry.`",
+        "`無法下載模型。請檢查網路連線後重試。`"
+      ],
+      [
+        "label:`Retry`",
+        "label:`重試`"
+      ],
+      [
+        "`Downloaded, using ${r} MB on this computer.`",
+        "`已下載，目前佔用本機空間 ${r} MB。`"
+      ],
+      [
+        "label:`Delete`",
+        "label:`刪除`"
+      ],
+      [
+        "`Not all downloaded. Automix and Karaoke fetch what they need when you turn them on, or download everything now.`",
+        "`尚未完整下載。自動混音 (Automix) 與卡拉 OK (Karaoke) 會在啟用時自動下載所需模型，或您也可現在一次下載全部。`"
+      ],
+      [
+        "label:`Download (${i} MB)`",
+        "label:`下載 (${i} MB)`"
+      ],
+      [
+        "`Downloading models (${a} MB)… ${Math.round(o*100)}%. Songs crossfade normally until it finishes.`",
+        "`正在下載模型 (${a} MB)… ${Math.round(o*100)}%。下載完成前歌曲將以一般淡入淡出切換。`"
+      ],
+      [
+        "children:`Automix and Karaoke Models`",
+        "children:`自動混音 (Automix) 與卡拉 OK 模型`"
+      ],
+      [
+        "title:`Delete Automix and Karaoke Models?`",
+        "title:`確定要刪除自動混音與卡拉 OK 模型？`"
+      ],
+      [
+        "`This frees `",
+        "`這將釋放 `"
+      ],
+      [
+        "` MB and turns Automix and Karaoke off. Turning either on again downloads what it needs.`",
+        "` MB 空間並關閉自動混音與卡拉 OK。日後重新開啟時會再自動下載所需檔案。`"
+      ],
+      [
+        "label:`Auto (External DAC / Speaker)`",
+        "label:`自動（外接 DAC / 揚聲器）`"
+      ],
+      [
+        "`External`",
+        "`外接裝置`"
+      ],
+      [
+        "`Default`",
+        "`預設`"
+      ],
+      [
+        "label:`Disconnected / unsupported device`",
+        "label:`已中斷連線 / 不支援的裝置`"
+      ],
+      [
+        "`Direct`",
+        "`直接輸出`"
+      ],
+      [
+        "`Standby — engages automatically on Lossless, Addon, or local audio tracks`",
+        "`待機中 — 播放無損 (Lossless)、擴充來源或本機音檔時自動啟用`"
+      ],
+      [
+        "title:`Playback`",
+        "title:`播放`"
+      ],
+      [
+        "label:`AutoPlay`",
+        "label:`自動播放 (AutoPlay)`"
+      ],
+      [
+        "detail:`When the queue ends, keep playing similar music.`",
+        "detail:`待播清單結束時，自動接續播放相似音樂。`"
+      ],
+      [
+        "children:`Crossfade`",
+        "children:`淡入淡出 (Crossfade)`"
+      ],
+      [
+        "`Unavailable while Bit-Perfect DAC output is active`",
+        "`啟用位元完美 (Bit-Perfect) DAC 輸出時無法使用`"
+      ],
+      [
+        "`Off during a Listen Together party, so everyone changes track together`",
+        "`「一起聽」派對期間會停用，以確保所有人同步切換曲目`"
+      ],
+      [
+        "`Not used while Automix is on`",
+        "`開啟自動混音 (Automix) 時不適用`"
+      ],
+      [
+        "label:`Crossfade`",
+        "label:`淡入淡出 (Crossfade)`"
+      ],
+      [
+        "`Off — standard system audio mixer`",
+        "`關閉 — 標準系統音訊混音器`"
+      ],
+      [
+        "label:e===0?`Off`",
+        "label:e===0?`關閉`"
+      ],
+      [
+        "`${e} seconds`",
+        "`${e} 秒`"
+      ],
+      [
+        "label:`Automix`",
+        "label:`自動混音 (Automix)`"
+      ],
+      [
+        "`Stopped while Karaoke is on.`",
+        "`開啟卡拉 OK (Karaoke) 時已暫停。`"
+      ],
+      [
+        "`Beat-matched DJ blends between songs. Overrides Crossfade.`",
+        "`於歌曲之間進行對拍 DJ 混音銜接，將覆蓋淡入淡出 (Crossfade) 設定。`"
+      ],
+      [
+        "children:`Blend Length`",
+        "children:`混音長度`"
+      ],
+      [
+        "`Resumes automatically when switching back to OS mixer`",
+        "`切換回系統混音器時將自動恢復`"
+      ],
+      [
+        "`Resumes when you leave the party`",
+        "`離開派對後將自動恢復`"
+      ],
+      [
+        "label:`Blend Length`",
+        "label:`混音長度`"
+      ],
+      [
+        "label:`Up to ${e} bars`",
+        "label:`最多 ${e} 小節`"
+      ],
+      [
+        "label:`Mix Album Tracks`",
+        "label:`混音同一專輯曲目`"
+      ],
+      [
+        "detail:`Off: songs in a row from one album play straight into each other, as the album was made. On: they get a DJ mix too.`",
+        "detail:`關閉：連續播放同一專輯的曲目時依原版無縫播放。開啟：同專輯曲目之間也會進行 DJ 混音。`"
+      ],
+      [
+        "label:`Show Stats for Nerds`",
+        "label:`顯示進階音訊統計 (Stats for Nerds)`"
+      ],
+      [
+        "detail:`Codec, bitrate and sample rate under the artist in the full-screen player, and what Automix is doing.`",
+        "detail:`在全螢幕播放器藝人名稱下方顯示編解碼器、位元率、取樣率及自動混音即時狀態。`"
+      ],
+      [
+        "label:`Sync Song`",
+        "label:`跨裝置同步播放`"
+      ],
+      [
+        "detail:`Sync your song across Desktop and Mobile Application logged in with same Account`",
+        "detail:`在登入相同帳號的桌面版與手機版應用程式之間同步播放進度與曲目`"
+      ]
+    ],
+    "ScrobblingSettingsPage": [
+      [
+        "`Any length`",
+        "`不限長度`"
+      ],
+      [
+        "`${e} s`",
+        "`${e} 秒`"
+      ],
+      [
+        "`${e/60} min`",
+        "`${e/60} 分鐘`"
+      ],
+      [
+        "`Waiting for you on last.fm…`",
+        "`正在等待您於 last.fm 完成授權…`"
+      ],
+      [
+        "`Connected`",
+        "`已連線`"
+      ],
+      [
+        "`Not connected`",
+        "`未連線`"
+      ],
+      [
+        "`Not in this build`",
+        "`此版本未包含`"
+      ],
+      [
+        "children:`Disconnect`",
+        "children:`中斷連線`"
+      ],
+      [
+        "`Cancel`",
+        "`取消`"
+      ],
+      [
+        "`Connect`",
+        "`連線`"
+      ],
+      [
+        "label:`Scrobble`",
+        "label:`同步聽歌紀錄 (Scrobble)`"
+      ],
+      [
+        "detail:`Send what you play to your Last.fm profile.`",
+        "detail:`將您播放的歌曲傳送至您的 Last.fm 個人檔案。`"
+      ],
+      [
+        "label:`Now Playing`",
+        "label:`正在播放狀態`"
+      ],
+      [
+        "detail:`Show the song on your profile while it plays.`",
+        "detail:`播放歌曲時於個人檔案顯示目前正在聆聽的曲目。`"
+      ],
+      [
+        "label:`Primary Artist Only`",
+        "label:`僅傳送主要藝人`"
+      ],
+      [
+        "detail:`Send only the first credited artist, so “A, B & C” scrobbles as A.`",
+        "detail:`僅傳送第一位列名藝人，例如「A, B & C」只會紀錄為 A。`"
+      ],
+      [
+        "`Last.fm is open in your browser. Allow access there and BitChord connects by itself.`",
+        "`已在瀏覽器開啟 Last.fm。請在該頁面允許存取權限，BitChord 將會自動完成連線。`"
+      ],
+      [
+        "`Connect opens last.fm in your browser, where you allow BitChord to scrobble to your account.`",
+        "`點擊連線會在瀏覽器開啟 last.fm，您可在該處授權 BitChord 同步聽歌紀錄至您的帳號。`"
+      ],
+      [
+        "`Something went wrong.`",
+        "`發生錯誤。`"
+      ],
+      [
+        "label:`Submit Listens`",
+        "label:`提交聆聽紀錄`"
+      ],
+      [
+        "detail:`A song counts when it plays to its end; skipped songs don’t. It shows as playing now while it plays.`",
+        "detail:`歌曲播畢後才會計入一次紀錄（跳過的歌曲不計），播放期間會顯示為正在播放。`"
+      ],
+      [
+        "placeholder:`User token`",
+        "placeholder:`使用者權杖 (User token)`"
+      ],
+      [
+        "\"aria-label\":`ListenBrainz user token`",
+        "\"aria-label\":`ListenBrainz 使用者權杖`"
+      ],
+      [
+        "children:`Counts After`",
+        "children:`計入條件`"
+      ],
+      [
+        "label:`How much of a song must play to count`",
+        "label:`需播放多少比例才計入一次聆聽`"
+      ],
+      [
+        "children:`Server`",
+        "children:`伺服器`"
+      ],
+      [
+        "children:`Username`",
+        "children:`使用者名稱`"
+      ],
+      [
+        "children:`API Key`",
+        "children:`API 金鑰`"
+      ],
+      [
+        "children:`When a Song Counts on Last.fm`",
+        "children:`Last.fm 紀錄計入條件`"
+      ],
+      [
+        "children:`Shortest Song`",
+        "children:`最短歌曲限制`"
+      ],
+      [
+        "label:`Songs this long or shorter aren't scrobbled`",
+        "label:`短於或等於此長度的歌曲不進行同步`"
+      ],
+      [
+        "children:`After This Much of a Song`",
+        "children:`播放比例門檻`"
+      ],
+      [
+        "label:`Share of a song that must play`",
+        "label:`須播放達歌曲的指定比例`"
+      ],
+      [
+        "children:`Or After`",
+        "children:`或播放時間門檻`"
+      ],
+      [
+        "label:`Time after which a song counts anyway`",
+        "label:`播放超過此時間後一律計入紀錄`"
+      ],
+      [
+        "title:`Scrobbling`",
+        "title:`聽歌紀錄同步 (Scrobbling)`"
+      ],
+      [
+        "`Scrobbling is in the BitChord desktop app and the phone app.`",
+        "`聽歌紀錄同步 (Scrobbling) 功能僅提供於 BitChord 桌面版與手機版應用程式。`"
+      ]
+    ],
+    "player": [
+      [
+        "Te(`Couldn’t copy to the clipboard`)",
+        "Te(`無法複製到剪貼簿`)"
+      ],
+      [
+        "title:`${n.title} Radio`",
+        "title:`${n.title} 電台`"
+      ],
+      [
+        "error:`YouTube playback needs the BitChord extension.`",
+        "error:`播放 YouTube 內容需要 BitChord 瀏覽器擴充功能。`"
+      ],
+      [
+        "title:`${f.title} Radio`",
+        "title:`${f.title} 電台`"
+      ],
+      [
+        "Te(`External DAC disconnected — switched to system output`)",
+        "Te(`外接 DAC 已中斷連線 — 已切換回系統輸出`)"
+      ],
+      [
+        "title:`Listen Together`",
+        "title:`一起聽 (Listen Together)`"
+      ],
+      [
+        "title:`Continue Listening`",
+        "title:`繼續聆聽`"
+      ]
+    ],
+    "listenTogether": [
+      [
+        "error:`The host removed you from the party.`",
+        "error:`主持人已將您移出派對。`"
+      ]
+    ],
+    "store": [
+      [
+        "message:`Couldn’t reach the addon`",
+        "message:`無法連線至擴充來源 (Addon)`"
+      ]
+    ],
+    "index": [
+      [
+        "title:`Home`",
+        "title:`首頁`"
+      ],
+      [
+        "title:`New`",
+        "title:`最新探索`"
+      ],
+      [
+        "title:`From ${e}`",
+        "title:`來自 ${e}`"
+      ],
+      [
+        "P(`Couldn’t reach ${a.name}`)",
+        "P(`無法連線至 ${a.name}`)"
+      ],
+      [
+        "P(`That track can’t play on this computer`)",
+        "P(`此曲目無法在此電腦上播放`)"
+      ],
+      [
+        "`${e.name} only runs on the phone`",
+        "`${e.name} 僅能於手機端執行`"
+      ],
+      [
+        "`${Un(t)} is already here`",
+        "`${Un(t)} 已存在`"
+      ],
+      [
+        "`Added ${Un(t)}`",
+        "`已加入 ${Un(t)}`"
+      ],
+      [
+        "`Couldn’t add ${e.name}: ${t instanceof Error?t.message:String(t)}`",
+        "`無法加入 ${e.name}：${t instanceof Error?t.message:String(t)}`"
+      ],
+      [
+        "`That track can’t play on ${es(t)?.name??`the phone`}`",
+        "`此曲目無法在 ${es(t)?.name??`手機`} 上播放`"
+      ],
+      [
+        "e.label??`Phone`",
+        "e.label??`手機`"
+      ],
+      [
+        "e===1?`Mono`:e===2?`Stereo`:`${e} (Surround)`",
+        "e===1?`單聲道`:e===2?`立體聲`:`${e} 聲道 (環繞)`"
+      ],
+      [
+        "`Browser Audio`",
+        "`瀏覽器音訊`"
+      ],
+      [
+        "`Upgrading quality…`",
+        "`正在提升音質…`"
+      ],
+      [
+        "`Playback signal path`",
+        "`播放訊號路徑`"
+      ],
+      [
+        "i===`upgrading`?`Upgrading quality`",
+        "i===`upgrading`?`正在提升音質`"
+      ],
+      [
+        "i===`dolby`?`Dolby Atmos`",
+        "i===`dolby`?`杜比全景聲 (Dolby Atmos)`"
+      ],
+      [
+        "i===`hi-res`?`Hi-Res Lossless`",
+        "i===`hi-res`?`高解析無損 (Hi-Res Lossless)`"
+      ],
+      [
+        "i===`lossless`?`Lossless`",
+        "i===`lossless`?`無損音質 (Lossless)`"
+      ],
+      [
+        "i===`high`?`High quality`",
+        "i===`high`?`高音質`"
+      ],
+      [
+        "r.codec??`Audio`",
+        "r.codec??`音訊`"
+      ],
+      [
+        "`Yes — ${e.backendLabel} (${c.outputBitDepth}-bit · ${Bs(c.outputSampleRateHz)})`",
+        "`是 — ${e.backendLabel} (${c.outputBitDepth}-bit · ${Bs(c.outputSampleRateHz)})`"
+      ],
+      [
+        "`Pass-through (lossy ${s.codec??`source`} via ${e.backendLabel})`",
+        "`直通輸出 (有損來源 ${s.codec??``} 經由 ${e.backendLabel})`"
+      ],
+      [
+        "`No — lossy compressed source`",
+        "`否 — 有損壓縮來源`"
+      ],
+      [
+        "`No — output muted`",
+        "`否 — 輸出已靜音`"
+      ],
+      [
+        "`No — digital volume (${l}%)`",
+        "`否 — 數位音量 (${l}%)`"
+      ],
+      [
+        "`No — active mix gain`",
+        "`否 — 混音增益作用中`"
+      ],
+      [
+        "`No — phase-lock rate nudge`",
+        "`否 — 相位鎖定速率微調中`"
+      ],
+      [
+        "`No — resampled (${Bs(s.sampleRateHz)} → ${Bs(n.outputSampleRateHz)})`",
+        "`否 — 已重新取樣 (${Bs(s.sampleRateHz)} → ${Bs(n.outputSampleRateHz)})`"
+      ],
+      [
+        "`No — Chromium Float32 OS mixer`",
+        "`否 — 經由 Chromium Float32 系統混音器`"
+      ],
+      [
+        "`No — shared OS audio mixer`",
+        "`否 — 經由共用系統音訊混音器`"
+      ],
+      [
+        "`Local Storage`",
+        "`本機儲存空間`"
+      ],
+      [
+        "`System PCM`",
+        "`系統 PCM`"
+      ],
+      [
+        "`None (Hardware Pass-through)`",
+        "`無（硬體直通）`"
+      ],
+      [
+        "`None (Passthrough)`",
+        "`無（直通）`"
+      ],
+      [
+        "`OS Audio Mixer`",
+        "`系統音訊混音器`"
+      ],
+      [
+        "`Bit-Exact Pass-through`",
+        "`位元精確直通 (Bit-Exact)`"
+      ],
+      [
+        "`Passthrough`",
+        "`直通`"
+      ],
+      [
+        "`Resampled`",
+        "`已重新取樣`"
+      ],
+      [
+        "`System Mixer`",
+        "`系統混音器`"
+      ],
+      [
+        "`Bypassed (Unity)`",
+        "`已繞過（原音直出）`"
+      ],
+      [
+        "`Flat`",
+        "`平坦`"
+      ],
+      [
+        "`Bypassed (Exclusive Mode)`",
+        "`已繞過（獨佔模式 Exclusive Mode）`"
+      ],
+      [
+        "`AutoMix Loop Mix`",
+        "`自動混音 (AutoMix) 循環混音`"
+      ],
+      [
+        "`Crossfade Active`",
+        "`淡入淡出 (Crossfade) 作用中`"
+      ],
+      [
+        "`AutoMix (${s} bars)`",
+        "`自動混音 (${s} 小節)`"
+      ],
+      [
+        "`Crossfade (${a}s)`",
+        "`淡入淡出 (${a} 秒)`"
+      ],
+      [
+        "`Bypassed`",
+        "`已繞過`"
+      ],
+      [
+        "`Muted (Hardware Silence)`",
+        "`已靜音（硬體靜音）`"
+      ],
+      [
+        "`Bypassed (Unity 100%)`",
+        "`已繞過（100% 原始增益）`"
+      ],
+      [
+        "`Muted (0%)`",
+        "`已靜音 (0%)`"
+      ],
+      [
+        "`${n.bufferedAheadSec.toFixed(1)}s buffered`",
+        "`已緩衝 ${n.bufferedAheadSec.toFixed(1)} 秒`"
+      ],
+      [
+        "{id:`track`,title:`Track Info`",
+        "{id:`track`,title:`曲目資訊`"
+      ],
+      [
+        "{label:`Source`,value:p}",
+        "{label:`來源`,value:p}"
+      ],
+      [
+        "{label:`Format`,value:m}",
+        "{label:`格式`,value:m}"
+      ],
+      [
+        "{label:`Bit depth`,value:h}",
+        "{label:`位元深度 (Bit depth)`,value:h}"
+      ],
+      [
+        "{label:`Sample rate`,value:g}",
+        "{label:`取樣率 (Sample rate)`,value:g}"
+      ],
+      [
+        "{label:`Bitrate`,value:_}",
+        "{label:`位元率 (Bitrate)`,value:_}"
+      ],
+      [
+        "{label:`PCM rate`,value:v}",
+        "{label:`PCM 速率`,value:v}"
+      ],
+      [
+        "{label:`Channels`,value:y}",
+        "{label:`聲道`,value:y}"
+      ],
+      [
+        "{id:`decoder`,title:`Decoder`",
+        "{id:`decoder`,title:`解碼器`"
+      ],
+      [
+        "{label:`Decoder`,value:b}",
+        "{label:`解碼器`,value:b}"
+      ],
+      [
+        "{label:`Output`,value:x}",
+        "{label:`輸出`,value:x}"
+      ],
+      [
+        "{id:`resampler`,title:`Resampler`",
+        "{id:`resampler`,title:`重取樣器 (Resampler)`"
+      ],
+      [
+        "{label:`I / O rate`,value:w}",
+        "{label:`輸入 / 輸出取樣率`,value:w}"
+      ],
+      [
+        "{label:`Type`,value:D}",
+        "{label:`類型`,value:D}"
+      ],
+      [
+        "{label:`Quality`,value:ee",
+        "{label:`品質`,value:ee"
+      ],
+      [
+        "{id:`dsp`,title:`DSP & Mixer`",
+        "{id:`dsp`,title:`DSP 與混音器`"
+      ],
+      [
+        "{label:`Format`,value:te}",
+        "{label:`格式`,value:te}"
+      ],
+      [
+        "{label:`Sample rate`,value:n.outputSampleRateHz",
+        "{label:`取樣率 (Sample rate)`,value:n.outputSampleRateHz"
+      ],
+      [
+        "{label:`Loudness`,value:ne}",
+        "{label:`響度`,value:ne}"
+      ],
+      [
+        "{label:`Blend / FX`,value:re}",
+        "{label:`混音 / 效果`,value:re}"
+      ],
+      [
+        "{label:`Output gain`,value:ie}",
+        "{label:`輸出增益`,value:ie}"
+      ],
+      [
+        "{label:`Latency`,value:oe}",
+        "{label:`延遲`,value:oe}"
+      ],
+      [
+        "{label:`Output API`,value:se}",
+        "{label:`輸出 API`,value:se}"
+      ],
+      [
+        "{label:`Bit-exact`,value:Gs(e)",
+        "{label:`位元精確`,value:Gs(e)"
+      ],
+      [
+        "{id:`output`,title:`Output Device`",
+        "{id:`output`,title:`輸出裝置`"
+      ],
+      [
+        "{label:`Device`,value:d?.deviceName",
+        "{label:`裝置`,value:d?.deviceName"
+      ],
+      [
+        "`System Default`",
+        "`系統預設`"
+      ],
+      [
+        "{label:`Transport`,value:d?",
+        "{label:`傳輸方式`,value:d?"
+      ],
+      [
+        "`${f.osName} ${f.backendLabel} · Direct Hardware`",
+        "`${f.osName} ${f.backendLabel} · 硬體直通`"
+      ],
+      [
+        "{label:`Mixer out`,value:d?",
+        "{label:`混音器輸出`,value:d?"
+      ],
+      [
+        "`Bypassed (${d.outputBitDepth}-bit · ${Bs(d.outputSampleRateHz)})`",
+        "`已繞過 (${d.outputBitDepth}-bit · ${Bs(d.outputSampleRateHz)})`"
+      ],
+      [
+        "case`dolby`:return`◗◖ Dolby Atmos`",
+        "case`dolby`:return`◗◖ 杜比全景聲 (Dolby Atmos)`"
+      ],
+      [
+        "case`hi-res`:return`Hi-Res Lossless`",
+        "case`hi-res`:return`高解析無損 (Hi-Res Lossless)`"
+      ],
+      [
+        "case`lossless`:return`Lossless`",
+        "case`lossless`:return`無損音質 (Lossless)`"
+      ],
+      [
+        "P(`Couldn’t start a radio for this song`)",
+        "P(`無法為此歌曲啟動電台`)"
+      ],
+      [
+        "`No track selected`",
+        "`未選取歌曲`"
+      ],
+      [
+        "`Sign in to add to playlists`",
+        "`請先登入才能加入播放清單`"
+      ],
+      [
+        "`Couldn’t load your playlists`",
+        "`無法載入您的播放清單`"
+      ],
+      [
+        "`Couldn’t add song to playlist`",
+        "`無法將歌曲加入播放清單`"
+      ],
+      [
+        "\"aria-label\":`Dismiss`",
+        "\"aria-label\":`關閉`"
+      ],
+      [
+        "\"aria-label\":`Open menu`",
+        "\"aria-label\":`開啟選單`"
+      ],
+      [
+        "\"aria-label\":`BitChord, Home`",
+        "\"aria-label\":`BitChord，首頁`"
+      ],
+      [
+        "`Downloaded “${e}”`",
+        "`已下載「${e}」`"
+      ],
+      [
+        "label:`Show`",
+        "label:`顯示`"
+      ],
+      [
+        "P(`Already downloading`)",
+        "P(`已在下載中`)"
+      ],
+      [
+        "P(`Downloading “${e.title}”…`)",
+        "P(`正在下載「${e.title}」…`)"
+      ],
+      [
+        "`Download failed`",
+        "`下載失敗`"
+      ],
+      [
+        "`Couldn’t download this song`",
+        "`無法下載此歌曲`"
+      ],
+      [
+        "P(`“${t}” is already downloaded`)",
+        "P(`「${t}」已下載過`)"
+      ],
+      [
+        "P(`Downloading “${t}” (${s.length} song${s.length===1?``:`s`})…`)",
+        "P(`正在下載「${t}」(${s.length} 首歌曲)…`)"
+      ],
+      [
+        "P(`Cancelled download for “${t}”`)",
+        "P(`已取消下載「${t}」`)"
+      ],
+      [
+        "`Downloaded ${u} of ${s.length} songs from “${t}”`",
+        "`已從「${t}」下載 ${u} / ${s.length} 首歌曲`"
+      ],
+      [
+        "`${t} h ${n} min`",
+        "`${t} 小時 ${n} 分鐘`"
+      ],
+      [
+        "`1 hour`",
+        "`1 小時`"
+      ],
+      [
+        "`${t} hours`",
+        "`${t} 小時`"
+      ],
+      [
+        "`${n} min`",
+        "`${n} 分鐘`"
+      ],
+      [
+        "children:`Back`",
+        "children:`返回`"
+      ],
+      [
+        "`Automix: stopped in Listen Together`",
+        "`自動混音 (Automix)：於「一起聽」期間暫停`"
+      ],
+      [
+        "`Automix: paused while Karaoke is on`",
+        "`自動混音 (Automix)：於「卡拉 OK」期間暫停`"
+      ],
+      [
+        "[[`Album`,",
+        "[[`專輯`,"
+      ],
+      [
+        "[`Release date`,",
+        "[`發行日期`,"
+      ],
+      [
+        "[`Views`,",
+        "[`觀看次數`,"
+      ],
+      [
+        "[`Likes`,",
+        "[`喜歡數`,"
+      ],
+      [
+        "[`Comments`,",
+        "[`留言數`,"
+      ],
+      [
+        "[[`Duration`,",
+        "[[`長度`,"
+      ],
+      [
+        "[`Explicit`,e.explicit?`Yes`",
+        "[`兒童不宜標記 (Explicit)`,e.explicit?`是`"
+      ],
+      [
+        "[`Plays`,",
+        "[`播放數`,"
+      ],
+      [
+        "`Source ID`:`Video ID`",
+        "`來源 ID`:`影片 ID`"
+      ],
+      [
+        "[`Playing ID`,",
+        "[`目前播放 ID`,"
+      ],
+      [
+        "[`Stream`,",
+        "[`串流`,"
+      ],
+      [
+        "[`Format`,",
+        "[`格式`,"
+      ],
+      [
+        "[`Loudness`,",
+        "[`響度`,"
+      ],
+      [
+        "\"aria-label\":`Copy ${e}`",
+        "\"aria-label\":`複製 ${e}`"
+      ],
+      [
+        "`${e} copied`",
+        "`已複製 ${e}`"
+      ],
+      [
+        "children:`Retry`",
+        "children:`重試`"
+      ],
+      [
+        "children:`Done`",
+        "children:`完成`"
+      ],
+      [
+        "P(`Sleep timer set for ${Qf(e)}`)",
+        "P(`已設定睡眠計時器：${Qf(e)}`)"
+      ],
+      [
+        "`Sleep timer · after this song`",
+        "`睡眠計時器 · 播完此首後停止`"
+      ],
+      [
+        "`Sleep timer`",
+        "`睡眠計時器`"
+      ],
+      [
+        "`Sleep timer · ${$f(a)} left`",
+        "`睡眠計時器 · 剩餘 ${$f(a)}`"
+      ],
+      [
+        "P(`Playback will stop after this song`)",
+        "P(`將於此首歌曲播畢後停止播放`)"
+      ],
+      [
+        "children:`After this song`",
+        "children:`播完此首後`"
+      ],
+      [
+        "`Custom · `",
+        "`自訂 · `"
+      ],
+      [
+        "\"aria-label\":`Shorter`",
+        "\"aria-label\":`縮短時間`"
+      ],
+      [
+        "\"aria-label\":`Longer`",
+        "\"aria-label\":`延長時間`"
+      ],
+      [
+        "description:`Lowers the volume over the last 30 seconds`",
+        "description:`在最後 30 秒逐漸降低音量`"
+      ],
+      [
+        "children:`Fade out`",
+        "children:`淡出停止`"
+      ],
+      [
+        "P(`Sleep timer off`)",
+        "P(`已關閉睡眠計時器`)"
+      ],
+      [
+        "children:`Turn off timer`",
+        "children:`關閉計時器`"
+      ],
+      [
+        "children:`Positive values show lyrics later`",
+        "children:`正值會讓歌詞較晚顯示`"
+      ],
+      [
+        "\"aria-label\":`Decrease lyrics offset`",
+        "\"aria-label\":`減少歌詞偏移`"
+      ],
+      [
+        "\"aria-label\":`Lyrics offset`",
+        "\"aria-label\":`歌詞時間偏移`"
+      ],
+      [
+        "\"aria-label\":`Increase lyrics offset`",
+        "\"aria-label\":`增加歌詞偏移`"
+      ],
+      [
+        "children:`Reset`",
+        "children:`重設`"
+      ],
+      [
+        "label:s?`Liked`:`Like`",
+        "label:s?`已喜歡`:`喜歡`"
+      ],
+      [
+        "P(`Couldn’t update your likes`)",
+        "P(`無法更新喜歡狀態`)"
+      ],
+      [
+        "label:c?`Disliked`:`Dislike`",
+        "label:c?`已不喜歡`:`不喜歡`"
+      ],
+      [
+        "P(`Couldn’t update your rating`)",
+        "P(`無法更新評分`)"
+      ],
+      [
+        "label:`Share`",
+        "label:`分享`"
+      ],
+      [
+        "`Link copied`",
+        "`已複製連結`"
+      ],
+      [
+        "P(`Looking for a better copy…`)",
+        "P(`正在尋找更高音質版本…`)"
+      ],
+      [
+        "P(e===!0?`Upgraded to the addon’s copy`:e===!1?`No better copy found`:`Nothing to upgrade right now`)",
+        "P(e===!0?`已切換至擴充來源 (Addon) 版本`:e===!1?`找不到更高音質版本`:`目前無可提升的項目`)"
+      ],
+      [
+        "`Playing from ${n.client}`",
+        "`播放來源：${n.client}`"
+      ],
+      [
+        "P(Yt()?`Back to YouTube’s original`:`Couldn’t revert right now`)",
+        "P(Yt()?`已還原為 YouTube 原始版本`:`目前無法還原`)"
+      ],
+      [
+        "children:`Revert to Original`",
+        "children:`還原為原始版本`"
+      ],
+      [
+        "`Waiting for the stream…`",
+        "`等待串流載入…`"
+      ],
+      [
+        "a?`Upgrading Quality…`:o?`No Better Copy Found`:`Upgrade Quality`",
+        "a?`正在提升音質…`:o?`找不到更高音質版本`:`提升音質`"
+      ],
+      [
+        "d?`Converting…`:f?p?`No Audio Version`:`No Video Version`:p?`Convert to Audio`:`Convert to Video`",
+        "d?`轉換中…`:f?p?`無純音訊版本`:`無影片版本`:p?`切換為純音訊`:`切換為影片`"
+      ],
+      [
+        "`Copied ${n} log line${n===1?``:`s`}`",
+        "`已複製 ${n} 行紀錄`"
+      ],
+      [
+        "children:`Downloading`",
+        "children:`下載中`"
+      ],
+      [
+        "children:`Remove`",
+        "children:`移除`"
+      ],
+      [
+        "children:`Downloaded`",
+        "children:`已下載`"
+      ],
+      [
+        "children:`Download`",
+        "children:`下載`"
+      ],
+      [
+        "children:`Add to playlist`",
+        "children:`加入播放清單`"
+      ],
+      [
+        "children:`Remove from this playlist`",
+        "children:`從此播放清單移除`"
+      ],
+      [
+        "children:`Start radio`",
+        "children:`開始電台`"
+      ],
+      [
+        "children:`Play next`",
+        "children:`下一首播放`"
+      ],
+      [
+        "children:`Add to queue`",
+        "children:`加入待播清單`"
+      ],
+      [
+        "children:`Remove from history`",
+        "children:`從播放紀錄移除`"
+      ],
+      [
+        "children:`Open album`",
+        "children:`開啟專輯`"
+      ],
+      [
+        "children:`Open artist`",
+        "children:`開啟藝人頁面`"
+      ],
+      [
+        "children:`Song Info`",
+        "children:`歌曲資訊`"
+      ],
+      [
+        "children:`Automix overview`",
+        "children:`自動混音 (Automix) 總覽`"
+      ],
+      [
+        "children:`Copy log`",
+        "children:`複製紀錄`"
+      ],
+      [
+        "\"aria-label\":`Devices`",
+        "\"aria-label\":`裝置`"
+      ],
+      [
+        "label:`Devices`",
+        "label:`裝置`"
+      ],
+      [
+        "children:`Current device`",
+        "children:`目前裝置`"
+      ],
+      [
+        "title:`This computer`",
+        "title:`這台電腦`"
+      ],
+      [
+        "children:`Play on`",
+        "children:`播放至`"
+      ],
+      [
+        "`Pairing with `",
+        "`正在配對 `"
+      ],
+      [
+        "children:`Check the phone shows the same code, and tap Pair there.`",
+        "children:`請確認手機顯示相同的配對碼，並在手機上點擊「配對」。`"
+      ],
+      [
+        "children:`Cancel`",
+        "children:`取消`"
+      ],
+      [
+        "`${a.name} said no.`",
+        "`${a.name} 拒絕了配對。`"
+      ],
+      [
+        "`Couldn’t pair with ${a.name}.`",
+        "`無法與 ${a.name} 配對。`"
+      ],
+      [
+        "children:`Phones on this network`",
+        "children:`此網路上的手機`"
+      ],
+      [
+        "subtitle:`Pair to play on it`",
+        "subtitle:`配對後即可在此裝置播放`"
+      ],
+      [
+        "children:`Pair`",
+        "children:`配對`"
+      ],
+      [
+        "children:`Paired, not here`",
+        "children:`已配對（目前不在線上）`"
+      ],
+      [
+        "subtitle:`Open BitChord on it, on this network`",
+        "subtitle:`請在該手機於同一網路下開啟 BitChord`"
+      ],
+      [
+        "`Open BitChord on your phone, on the same Wi-Fi, its hotspot or USB tethering. It shows up here to pair.`",
+        "`請在手機上連線至相同的 Wi-Fi、手機熱點或 USB 網路共用並開啟 BitChord，裝置即會顯示於此處供配對。`"
+      ],
+      [
+        "title:`Connect to Phone Settings`",
+        "title:`連線至手機設定`"
+      ],
+      [
+        "subtitle:`Name, paired phones, addons`",
+        "subtitle:`裝置名稱、已配對手機、擴充來源`"
+      ],
+      [
+        "`Playing ${n.track.title}`",
+        "`正在播放 ${n.track.title}`"
+      ],
+      [
+        "`BitChord · Same network`",
+        "`BitChord · 相同網路`"
+      ],
+      [
+        "e.state?.playing?`Playing`:`Paused`",
+        "e.state?.playing?`播放中`:`已暫停`"
+      ],
+      [
+        "\"aria-label\":`Explicit`",
+        "\"aria-label\":`兒童不宜 (Explicit)`"
+      ],
+      [
+        "\"aria-label\":`Open full screen player`",
+        "\"aria-label\":`開啟全螢幕播放器`"
+      ],
+      [
+        "\"aria-label\":`Volume`",
+        "\"aria-label\":`音量`"
+      ],
+      [
+        "\"aria-label\":a?`Unmute`:`Mute`",
+        "\"aria-label\":a?`取消靜音`:`靜音`"
+      ],
+      [
+        "\"aria-label\":`Player`",
+        "\"aria-label\":`播放器`"
+      ],
+      [
+        "\"aria-label\":`Shuffle`",
+        "\"aria-label\":`隨機播放`"
+      ],
+      [
+        "\"aria-label\":`Previous`",
+        "\"aria-label\":`上一首`"
+      ],
+      [
+        "\"aria-label\":d?`Loading`:c?`Pause`:`Play`",
+        "\"aria-label\":d?`載入中`:c?`暫停`:`播放`"
+      ],
+      [
+        "\"aria-label\":`Next`",
+        "\"aria-label\":`下一首`"
+      ],
+      [
+        "\"aria-label\":m===`one`?`Repeat one`:m===`all`?`Repeat all`:`Repeat`",
+        "\"aria-label\":m===`one`?`單曲循環`:m===`all`?`全部循環`:`重複播放`"
+      ],
+      [
+        "\"aria-label\":`Lyrics`",
+        "\"aria-label\":`歌詞`"
+      ],
+      [
+        "\"aria-label\":`Up Next`",
+        "\"aria-label\":`待播清單`"
+      ],
+      [
+        "children:`Play Now`",
+        "children:`立即播放`"
+      ],
+      [
+        "children:`Play Next`",
+        "children:`下一首播放`"
+      ],
+      [
+        "children:`Remove from Up Next`",
+        "children:`從待播清單移除`"
+      ],
+      [
+        "children:`Up Next`",
+        "children:`待播清單`"
+      ],
+      [
+        "`Playing from `",
+        "`播放來源：`"
+      ],
+      [
+        "children:`Clear`",
+        "children:`清除`"
+      ],
+      [
+        "\"aria-label\":`AutoPlay`",
+        "\"aria-label\":`自動播放 (AutoPlay)`"
+      ],
+      [
+        "title:`AutoPlay: keep playing similar music when the queue ends`",
+        "title:`自動播放 (AutoPlay)：待播清單播完時接續播放相似音樂`"
+      ],
+      [
+        "\"aria-label\":`Playback options`",
+        "\"aria-label\":`播放選項`"
+      ],
+      [
+        "label:`Playback options`",
+        "label:`播放選項`"
+      ],
+      [
+        "d?`Crossfade · Unavailable on Bit-Perfect`:`Crossfade`",
+        "d?`淡入淡出 (Crossfade) · 位元完美模式不適用`:`淡入淡出 (Crossfade)`"
+      ],
+      [
+        "children:e===0?`Off`:`${e} seconds`",
+        "children:e===0?`關閉`:`${e} 秒`"
+      ],
+      [
+        "children:`Automix`",
+        "children:`自動混音 (Automix)`"
+      ],
+      [
+        "children:`Nothing in Up Next`",
+        "children:`待播清單目前為空`"
+      ],
+      [
+        "`AutoPlay is finding similar music.`",
+        "`自動播放 (AutoPlay) 正在尋找相似音樂。`"
+      ],
+      [
+        "`Songs you play next appear here.`",
+        "`接下來要播放的歌曲會顯示在這裡。`"
+      ],
+      [
+        "` AutoPlay`",
+        "` 自動播放 (AutoPlay)`"
+      ],
+      [
+        "`Similar music, from YouTube MusicΓÇÖs radio.`",
+        "`來自 YouTube Music 電台的相似音樂。`"
+      ],
+      [
+        "\"aria-label\":t===`up-next`?`Up Next`:`Lyrics`",
+        "\"aria-label\":t===`up-next`?`待播清單`:`歌詞`"
+      ],
+      [
+        "\"aria-label\":`Now playing`",
+        "\"aria-label\":`正在播放`"
+      ],
+      [
+        "children:`Continue with Google`",
+        "children:`使用 Google 帳號繼續`"
+      ],
+      [
+        "children:`Connect YouTube Music`",
+        "children:`連結 YouTube Music`"
+      ],
+      [
+        "children:`Sign In Again`",
+        "children:`重新登入`"
+      ],
+      [
+        "label:`Account`",
+        "label:`帳號`"
+      ],
+      [
+        "children:`Add Account`",
+        "children:`新增帳號`"
+      ],
+      [
+        "children:`Disconnect from BitChord`",
+        "children:`與 BitChord 中斷連線`"
+      ],
+      [
+        "label:`Search`",
+        "label:`搜尋`"
+      ],
+      [
+        "label:`Home`",
+        "label:`首頁`"
+      ],
+      [
+        "label:`New`",
+        "label:`最新探索`"
+      ],
+      [
+        "label:`Downloads`",
+        "label:`下載內容`"
+      ],
+      [
+        "children:`Library`",
+        "children:`媒體庫`"
+      ],
+      [
+        "children:`Playlists`",
+        "children:`播放清單`"
+      ],
+      [
+        "children:`All Spotify Playlists`",
+        "children:`所有 Spotify 播放清單`"
+      ],
+      [
+        "children:`BitChord Extension`",
+        "children:`BitChord 瀏覽器擴充功能`"
+      ],
+      [
+        "title:`Version ${i.latest.version} is available`",
+        "title:`有新版本 ${i.latest.version} 可用`"
+      ],
+      [
+        "children:`Update`",
+        "children:`更新`"
+      ],
+      [
+        "title:`BitChord ${a.available.version} is available`",
+        "title:`BitChord ${a.available.version} 已推出`"
+      ],
+      [
+        "\"aria-label\":`Close`",
+        "\"aria-label\":`關閉`"
+      ],
+      [
+        "s===1?`1 Bar`:`${s} Bars`",
+        "s===1?`1 小節`:`${s} 小節`"
+      ],
+      [
+        "P(`No Automix transition coming up`)",
+        "P(`目前沒有即將進行的自動混音轉場`)"
+      ],
+      [
+        "\"aria-label\":`Automix overview`",
+        "\"aria-label\":`自動混音 (Automix) 總覽`"
+      ],
+      [
+        "`BitChord will close, update and open again.`",
+        "`BitChord 將會關閉、進行更新並重新開啟。`"
+      ],
+      [
+        "`BitChord will close and open the installer. Drag BitChord into Applications to replace this version.`",
+        "`BitChord 將關閉並開啟安裝程式。請將 BitChord 拖曳至「應用程式」以取代此版本。`"
+      ],
+      [
+        "`BitChord will restart on the new version.`",
+        "`BitChord 將重新啟動並切換至新版本。`"
+      ],
+      [
+        "`Your package installer will open to finish the update.`",
+        "`將開啟套件安裝程式以完成更新。`"
+      ],
+      [
+        "`Downloading ${i}…`",
+        "`正在下載 ${i}…`"
+      ],
+      [
+        "`${i} is ready to install. ${Fb[e.installKind]}`",
+        "`${i} 已準備好安裝。${Fb[e.installKind]}`"
+      ],
+      [
+        "`Couldn’t download ${i}.`",
+        "`無法下載 ${i}。`"
+      ],
+      [
+        "`${i} is available to download. You have ${e.currentVersion}.`",
+        "`${i} 可供下載。您目前的版本為 ${e.currentVersion}。`"
+      ],
+      [
+        "`${i} is available on GitHub. You have ${e.currentVersion}.`",
+        "`${i} 已於 GitHub 發布。您目前的版本為 ${e.currentVersion}。`"
+      ],
+      [
+        "children:`Later`",
+        "children:`稍後`"
+      ],
+      [
+        "children:`Install Now`",
+        "children:`立即安裝`"
+      ],
+      [
+        "children:`Open Releases Page`",
+        "children:`開啟發布頁面`"
+      ],
+      [
+        "children:`Try Again`",
+        "children:`再試一次`"
+      ],
+      [
+        "children:`Remind Me Later`",
+        "children:`稍後提醒`"
+      ],
+      [
+        "children:`Download Now`",
+        "children:`立即下載`"
+      ],
+      [
+        "title:`Software Update`",
+        "title:`軟體更新`"
+      ],
+      [
+        "\"aria-label\":`Download progress`",
+        "\"aria-label\":`下載進度`"
+      ],
+      [
+        "children:`What’s new`",
+        "children:`更新內容`"
+      ],
+      [
+        "title:`BitChord is better in the app.`",
+        "title:`使用 BitChord 應用程式獲得完整體驗。`"
+      ],
+      [
+        "detail:`Phone browsers can’t run the BitChord extension. The Android app has everything.`",
+        "detail:`手機瀏覽器無法執行 BitChord 擴充功能，Android 應用程式則內建所有功能。`"
+      ],
+      [
+        "children:`Get the App`",
+        "children:`取得應用程式`"
+      ],
+      [
+        "title:`Play YouTube Music with the BitChord extension.`",
+        "title:`搭配 BitChord 瀏覽器擴充功能播放 YouTube Music。`"
+      ],
+      [
+        "detail:`Playback, YouTube Music sign-in, Spotify and Discord need the extension. Addons and lyrics work without it.`",
+        "detail:`播放、YouTube Music 登入、Spotify 與 Discord 需要瀏覽器擴充功能；擴充來源 (Addons) 與歌詞功能則可獨立運作。`"
+      ],
+      [
+        "children:`Get the Extension`",
+        "children:`取得擴充功能`"
+      ]
+    ]
+  }
+}

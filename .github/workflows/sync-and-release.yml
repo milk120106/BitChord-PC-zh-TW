@@ -1,0 +1,191 @@
+name: Sync Upstream & Release zh-TW
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '指定要處理的上游 Release tag（留空則自動抓最新版本）'
+        required: false
+        type: string
+      force:
+        description: '若同 tag Release 已存在，是否強制重新建置並覆蓋發布'
+        required: false
+        type: boolean
+        default: false
+      enable_ai:
+        description: '是否啟用 GitHub Models 增量 AI 補翻新增字串'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: sync-and-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    env:
+      UPSTREAM_REPO: TeamBitChord/BitChord-PC
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ github.token }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js (for V8 syntax check)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install p7zip
+        run: sudo apt-get update && sudo apt-get install -y p7zip-full
+
+      - name: Check upstream release
+        id: upstream
+        run: |
+          INPUT_TAG="${{ inputs.tag }}"
+          if [ -n "$INPUT_TAG" ]; then
+            JSON=$(gh api "repos/${UPSTREAM_REPO}/releases/tags/${INPUT_TAG}")
+          else
+            JSON=$(gh api "repos/${UPSTREAM_REPO}/releases/latest")
+          fi
+          TAG=$(echo "$JSON" | python3 -c "import sys,json; print(json.load(sys.stdin)['tag_name'])")
+          NAME=$(echo "$JSON" | python3 -c "import sys,json; print(json.load(sys.stdin).get('name') or json.load(sys.stdin)['tag_name'])")
+          ASSET_URL=$(echo "$JSON" | python3 -c "import sys,json; d=json.load(sys.stdin); print(next(a['browser_download_url'] for a in d['assets'] if a['name'].endswith('-win-x64.exe')))")
+          ASSET_NAME=$(echo "$JSON" | python3 -c "import sys,json; d=json.load(sys.stdin); print(next(a['name'] for a in d['assets'] if a['name'].endswith('-win-x64.exe')))")
+
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "asset_url=$ASSET_URL" >> "$GITHUB_OUTPUT"
+          echo "asset_name=$ASSET_NAME" >> "$GITHUB_OUTPUT"
+
+          FORCE="${{ inputs.force || 'false' }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            if [ "$FORCE" != "true" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "Release $TAG already exists and force is false. Skipping."
+            else
+              echo "skip=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download upstream Windows installer & extract app.asar
+        if: steps.upstream.outputs.skip != 'true'
+        run: |
+          mkdir -p work/installer work/app64 work/extracted dist
+          curl -fSL -o "work/${{ steps.upstream.outputs.asset_name }}" "${{ steps.upstream.outputs.asset_url }}"
+          7z x "work/${{ steps.upstream.outputs.asset_name }}" -owork/installer -y
+          if [ -f "work/installer/\$PLUGINSDIR/app-64.7z" ]; then
+            7z x "work/installer/\$PLUGINSDIR/app-64.7z" -owork/app64 -y "resources/app.asar"
+            cp "work/app64/resources/app.asar" work/app.asar
+          elif [ -f "work/installer/resources/app.asar" ]; then
+            cp "work/installer/resources/app.asar" work/app.asar
+          else
+            FOUND=$(find work/installer -name "app.asar" | head -n 1)
+            if [ -n "$FOUND" ]; then
+              cp "$FOUND" work/app.asar
+            else
+              echo "Contents of installer:"
+              find work/installer -maxdepth 3
+              exit 1
+            fi
+          fi
+          ls -lh work/app.asar
+
+      - name: Extract ASAR & dry-run existing translations
+        if: steps.upstream.outputs.skip != 'true'
+        run: |
+          python3 patch_zh_tw.py extract work/extracted --asar work/app.asar
+          python3 patch_zh_tw.py apply --asar work/app.asar --dry-run --report report.json
+
+      - name: Run incremental AI translation (GitHub Models)
+        if: steps.upstream.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.enable_ai == true)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/ai_translate_diff.py \
+            --extracted work/extracted \
+            --translations translations.json \
+            --glossary glossary.json \
+            --report report.json \
+            --summary ai_summary.md
+
+      - name: Apply patch, verify V8 syntax & package release assets
+        if: steps.upstream.outputs.skip != 'true'
+        run: |
+          python3 patch_zh_tw.py apply --asar work/app.asar --out dist/app.asar --report final_report.json
+          python3 scripts/build_release_zip.py "${{ steps.upstream.outputs.tag }}"
+          (cd dist && sha256sum app.asar "BitChord-zh-TW-patch-${{ steps.upstream.outputs.tag }}.zip" > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Commit updated translations.json if changed
+        if: steps.upstream.outputs.skip != 'true'
+        run: |
+          if ! git diff --quiet translations.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add translations.json
+            git commit -m "chore(i18n): AI incremental translations for ${{ steps.upstream.outputs.tag }} [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No changes to translations.json."
+          fi
+
+      - name: Prepare Release Notes
+        if: steps.upstream.outputs.skip != 'true'
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          tag = "${{ steps.upstream.outputs.tag }}"
+          name = "${{ steps.upstream.outputs.name }}"
+          rep = json.loads(Path("final_report.json").read_text(encoding="utf-8"))
+          ai = Path("ai_summary.md").read_text(encoding="utf-8") if Path("ai_summary.md").exists() else ""
+          notes = f"""## {name} 繁體中文版（社群非官方補丁）
+
+          同步自上游版本：[`TeamBitChord/BitChord-PC` {tag}](https://github.com/TeamBitChord/BitChord-PC/releases/tag/{tag})
+
+          ### 建置與驗證統計
+          - 修改檔案數：**{rep['modified_files']}** 個（JS/CJS 語法檢查通過：**{rep['js_checked']}** 個）
+          - 翻譯規則數：**{rep['total_rules']}** 條（總替換次數：**{rep['total_hits']}** 次）
+          - 未命中既有規則：**{len(rep['missed_rules'])}** 條
+
+          {ai}
+          ### 安裝方式
+          1. **直接覆蓋**：下載 `app.asar`，先備份並覆蓋 `<BitChord 安裝目錄>\\resources\\app.asar`。
+          2. **懶人補丁包**：下載 `BitChord-zh-TW-patch-{tag}.zip` 解壓後執行 `apply_zh_tw.bat`（可自行微調 `translations.json` 或隨時執行 `restore_en.bat` 還原）。
+          """
+          Path("dist/RELEASE_NOTES.md").write_text("\n".join(l.removeprefix("          ") for l in notes.splitlines()), encoding="utf-8")
+          PY
+
+      - name: Publish GitHub Release
+        if: steps.upstream.outputs.skip != 'true'
+        run: |
+          TAG="${{ steps.upstream.outputs.tag }}"
+          if [ "${{ steps.upstream.outputs.exists }}" = "true" ]; then
+            gh release delete "$TAG" --yes --cleanup-tag || true
+          fi
+          gh release create "$TAG" \
+            "dist/app.asar" \
+            "dist/BitChord-zh-TW-patch-${TAG}.zip" \
+            "dist/SHA256SUMS.txt" \
+            --title "BitChord ${TAG} 繁體中文版" \
+            --notes-file dist/RELEASE_NOTES.md
