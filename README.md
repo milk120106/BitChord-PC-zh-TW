@@ -5,7 +5,7 @@
 
 <img src="https://raw.githubusercontent.com/TeamBitChord/BitChord-PC/main/Logo.png" alt="BitChord app icon" width="160" />
 
-# BitChord for PC（繁體中文版）
+# BitChord for PC zh-tw
 
 ### BitChord 桌面版繁體中文，自動同步上游版本
 
