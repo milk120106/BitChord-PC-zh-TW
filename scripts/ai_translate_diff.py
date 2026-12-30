@@ -20,6 +20,7 @@ SKIP_SUBSTRINGS = (
     "models.worker",
     "ort-wasm",
     "web-",
+    "DebugPage",
 )
 
 UI_PROP_RE = re.compile(
@@ -186,13 +187,29 @@ def call_github_models(
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "Accept": "application/json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "BitChord-PC-zh-TW-CI",
         },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=90) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    content = data["choices"][0]["message"]["content"]
-    parsed = json.loads(content)
+        status = getattr(resp, "status", 200)
+        raw = resp.read().decode("utf-8", errors="replace").strip()
+    if not raw:
+        raise ValueError(f"Empty response body (HTTP {status})")
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid JSON from API (HTTP {status}): {raw[:200]!r}") from exc
+    content = (data["choices"][0]["message"].get("content") or "").strip()
+    if content.startswith("```"):
+        content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.IGNORECASE | re.DOTALL).strip()
+    if not content:
+        raise ValueError(f"Empty message content in API response (HTTP {status})")
+    try:
+        parsed = json.loads(content)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid JSON in model content: {content[:200]!r}") from exc
     items = parsed.get("translations", [])
     return [[it["old"], it["new"]] for it in items if isinstance(it, dict) and "old" in it and "new" in it]
 
