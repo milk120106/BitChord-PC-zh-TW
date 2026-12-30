@@ -159,10 +159,10 @@ jobs:
             cp dist/app.asar work/win_app/resources/app.asar
             makensis \
               -DAPP_VERSION="$VER" \
-              -DSRC_DIR="work/win_app" \
-              -DOUT_FILE="dist/BitChord-${VER}-win-x64-zh-TW.exe" \
+              -DSRC_DIR="$PWD/work/win_app" \
+              -DOUT_FILE="$PWD/dist/BitChord-${VER}-win-x64-zh-TW.exe" \
               scripts/installer.nsi
-            (cd work/win_app && zip -qr "../../dist/BitChord-${VER}-win-x64-portable-zh-TW.zip" .)
+            (cd work/win_app && zip -qr "$OLDPWD/dist/BitChord-${VER}-win-x64-portable-zh-TW.zip" .)
           fi
 
       - name: Package Linux .deb

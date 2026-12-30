@@ -180,27 +180,37 @@ def call_github_models(
         ],
     }
 
-    req = urllib.request.Request(
-        endpoint,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "BitChord-PC-zh-TW-CI",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        status = getattr(resp, "status", 200)
-        raw = resp.read().decode("utf-8", errors="replace").strip()
-    if not raw:
-        raise ValueError(f"Empty response body (HTTP {status})")
-    try:
-        data = json.loads(raw)
-    except json.JSONDecodeError as exc:
-        raise ValueError(f"Invalid JSON from API (HTTP {status}): {raw[:200]!r}") from exc
+    endpoints = [endpoint]
+    if endpoint == "https://models.github.ai/inference/chat/completions":
+        endpoints.append("https://models.inference.ai.azure.com/chat/completions")
+
+    last_err: Exception | None = None
+    data = None
+    status = 200
+    for ep in endpoints:
+        req = urllib.request.Request(
+            ep,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "BitChord-PC-zh-TW-CI",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                status = getattr(resp, "status", 200)
+                raw = resp.read().decode("utf-8", errors="replace").strip()
+            if not raw:
+                raise ValueError(f"Empty response body (HTTP {status}) from {ep}")
+            data = json.loads(raw)
+            break
+        except Exception as exc:
+            last_err = exc
+            continue
+    if data is None:
+        raise last_err if last_err else RuntimeError("Unknown API failure")
     content = (data["choices"][0]["message"].get("content") or "").strip()
     if content.startswith("```"):
         content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.IGNORECASE | re.DOTALL).strip()

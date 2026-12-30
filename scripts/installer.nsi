@@ -24,7 +24,7 @@ SetCompressor /SOLID lzma
 
 Section "BitChord" SecMain
   SetOutPath "$INSTDIR"
-  File /r "${SRC_DIR}\*"
+  File /r "${SRC_DIR}/*"
 
   WriteUninstaller "$INSTDIR\Uninstall BitChord.exe"
 
