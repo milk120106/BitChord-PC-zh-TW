@@ -42,7 +42,7 @@
 
 ## 微調與還原
 
-- **修改譯文**：覺得部分用詞不順或字太長時，下載補丁包並編輯 `translations.json` 右側中文（保留 `` ` ``、引號與 `${...}` 變數），存檔後執行 `apply_zh_tw.bat`。歡迎發 PR 修正用詞。
+- **修改譯文**：覺得部分用詞不順或字太長時，下載補丁包並編輯 `translations.json` 右側中文（保留 `` ` ``、引號與 `${...}` 變數），存檔後執行 `apply_zh_tw.bat`。歡迎發 PR 或開 Issue 回報修正用詞。
 - **還原英文版**：使用補丁包時雙擊 `restore_en.bat`，或把 `app.asar.bak` 改回 `app.asar`。
 
 ---
@@ -52,7 +52,7 @@
 每 6 小時由 GitHub Actions 檢查上游 `TeamBitChord/BitChord-PC` 是否有新 Release：
 1. 下載官方 Windows 安裝檔與 `.deb` 並解出 `app.asar`。
 2. 套用既有的 `translations.json` 規則（同時將 YouTube Music API 語系設為 `zh-TW`）。
-3. 若新版有新增介面字串，透過 GitHub Models 搭配 `glossary.json` 補翻並驗證變數格式。
+3. 若新版有未命中或新增的介面字串，CI 會整理待補翻清單並自動開立 Issue，交由 **GitHub Copilot**（或人工）發 PR 補齊 `translations.json`（亦可選擇性設定 `AI_API_KEY` 與 `AI_ENDPOINT` Secret 啟用自動補翻）。
 4. 以 `node --check` 確認所有修改後的 JS/CJS 語法無誤，重新打包 Windows 安裝包、免安裝 zip 與 `.deb` 後發布同版號 Release。
 
 ---

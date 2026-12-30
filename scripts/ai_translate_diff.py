@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Incremental AI translator for new/untranslated BitChord UI strings using GitHub Models."""
+"""Detect untranslated/missed BitChord UI strings and optionally translate via OpenAI-compatible API."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ import argparse
 import json
 import os
 import re
-import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -31,7 +30,6 @@ CJK_RE = re.compile(r"[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]")
 URL_OR_PATH_RE = re.compile(r"^(?:https?://|\.{0,2}/|data:|#|[a-z0-9-]+/[a-z0-9-./]+$)")
 CSS_CLASS_RE = re.compile(r"^(?:[a-z0-9:-]+\s+)*[a-z0-9:-]+(?:-\[[^\]]+\]|/[0-9]+)$")
 
-# Common pure-technical or proper-noun strings to leave untouched
 SKIP_EXACT = {
     "BitChord",
     "YouTube Music",
@@ -60,7 +58,6 @@ SKIP_EXACT = {
 def file_key_from_path(rel_path: str) -> str:
     if rel_path.startswith("renderer/assets/") and rel_path.endswith(".js"):
         name = rel_path.split("/")[-1][:-3]
-        # Strip vite hash suffix: <Prefix>-<hash>
         parts = name.rsplit("-", 1)
         if len(parts) == 2 and len(parts[1]) >= 6:
             return parts[0]
@@ -70,17 +67,10 @@ def file_key_from_path(rel_path: str) -> str:
 
 def looks_translatable_ui_text(text: str) -> bool:
     s = text.strip()
-    if len(s) < 2:
+    if len(s) < 2 or s in SKIP_EXACT:
         return False
-    if s in SKIP_EXACT:
+    if CJK_RE.search(s) or URL_OR_PATH_RE.match(s) or not any(c.isalpha() for c in s):
         return False
-    if CJK_RE.search(s):
-        return False
-    if URL_OR_PATH_RE.match(s):
-        return False
-    if not any(c.isalpha() for c in s):
-        return False
-    # Skip strings that are purely ${expr} or CSS/identifiers
     without_interp = INTERP_RE.sub("", s).strip(" ·—-:,./()[]")
     if not without_interp or not any(c.isalpha() for c in without_interp):
         return False
@@ -92,14 +82,12 @@ def looks_translatable_ui_text(text: str) -> bool:
         return False
     if CSS_CLASS_RE.match(s) and " " in s and all("-" in tok or ":" in tok for tok in s.split()):
         return False
-    # Ignore obvious URLs / template code / SVG paths
     if any(tok in s for tok in ("=>", "className", "http://", "https://", "rgba(", "oklch(", "var(--")):
         return False
     return True
 
 
 def collect_candidates(extracted_dir: Path, translations: dict) -> list[dict[str, str]]:
-    """Apply existing rules in-memory and collect remaining English UI prop strings."""
     file_rules: dict[str, list[list[str]]] = translations.get("files", {})
     candidates: list[dict[str, str]] = []
     seen_pairs: set[tuple[str, str]] = set()
@@ -108,10 +96,9 @@ def collect_candidates(extracted_dir: Path, translations: dict) -> list[dict[str
     target_files: list[Path] = []
     if assets_dir.exists():
         target_files.extend(sorted(assets_dir.glob("*.js")))
-    for extra in ("out/tray.html",):
-        p = extracted_dir / extra
-        if p.exists():
-            target_files.append(p)
+    tray = extracted_dir / "out/tray.html"
+    if tray.exists():
+        target_files.append(tray)
 
     for path in target_files:
         rel = path.relative_to(extracted_dir).as_posix()
@@ -120,12 +107,10 @@ def collect_candidates(extracted_dir: Path, translations: dict) -> list[dict[str
         key = file_key_from_path(rel)
         text = path.read_text(encoding="utf-8", errors="replace")
 
-        # Apply existing rules for this key first so we only inspect untranslated leftovers
         for old, new in file_rules.get(key, []):
             if old in text:
                 text = text.replace(old, new)
 
-        # Skip huge index vendor prefix to avoid false positives in React internals
         scan_text = text[245000:] if key == "index" and len(text) > 250000 else text
 
         for m in UI_PROP_RE.finditer(scan_text):
@@ -136,7 +121,6 @@ def collect_candidates(extracted_dir: Path, translations: dict) -> list[dict[str
             pair_id = (key, full)
             if pair_id in seen_pairs:
                 continue
-            # Also skip if exact full literal is already recorded as an `old` rule
             if any(r[0] == full for r in file_rules.get(key, [])):
                 continue
             seen_pairs.add(pair_id)
@@ -145,10 +129,10 @@ def collect_candidates(extracted_dir: Path, translations: dict) -> list[dict[str
     return candidates
 
 
-def call_github_models(
+def call_openai_compatible(
     batch: list[dict[str, str]],
     glossary: dict,
-    token: str,
+    api_key: str,
     model: str,
     endpoint: str,
 ) -> list[list[str]]:
@@ -180,46 +164,26 @@ def call_github_models(
         ],
     }
 
-    endpoints = [endpoint]
-    if endpoint == "https://models.github.ai/inference/chat/completions":
-        endpoints.append("https://models.inference.ai.azure.com/chat/completions")
-
-    last_err: Exception | None = None
-    data = None
-    status = 200
-    for ep in endpoints:
-        req = urllib.request.Request(
-            ep,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Content-Type": "application/json",
-                "User-Agent": "BitChord-PC-zh-TW-CI",
-            },
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                status = getattr(resp, "status", 200)
-                raw = resp.read().decode("utf-8", errors="replace").strip()
-            if not raw:
-                raise ValueError(f"Empty response body (HTTP {status}) from {ep}")
-            data = json.loads(raw)
-            break
-        except Exception as exc:
-            last_err = exc
-            continue
-    if data is None:
-        raise last_err if last_err else RuntimeError("Unknown API failure")
+    req = urllib.request.Request(
+        endpoint,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "BitChord-PC-zh-TW-CI",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        status = getattr(resp, "status", 200)
+        raw = resp.read().decode("utf-8", errors="replace").strip()
+    if not raw:
+        raise ValueError(f"Empty response body (HTTP {status})")
+    data = json.loads(raw)
     content = (data["choices"][0]["message"].get("content") or "").strip()
     if content.startswith("```"):
         content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.IGNORECASE | re.DOTALL).strip()
-    if not content:
-        raise ValueError(f"Empty message content in API response (HTTP {status})")
-    try:
-        parsed = json.loads(content)
-    except json.JSONDecodeError as exc:
-        raise ValueError(f"Invalid JSON in model content: {content[:200]!r}") from exc
+    parsed = json.loads(content)
     items = parsed.get("translations", [])
     return [[it["old"], it["new"]] for it in items if isinstance(it, dict) and "old" in it and "new" in it]
 
@@ -227,56 +191,83 @@ def call_github_models(
 def validate_pair(old: str, new: str) -> bool:
     if old == new or not new:
         return False
-    # Prefix before first backtick must be identical
     i_old = old.find("`")
     i_new = new.find("`")
     if i_old <= 0 or i_new != i_old or old[:i_old] != new[:i_new]:
         return False
     if not old.endswith("`") or not new.endswith("`"):
         return False
-    # Inner backtick count must stay 0 (only outer two backticks)
     if new.count("`") != 2:
         return False
-    # Preserve all ${...} template interpolations verbatim
     if sorted(INTERP_RE.findall(old)) != sorted(INTERP_RE.findall(new)):
         return False
     return True
 
 
+def write_candidates_markdown(
+    out_path: Path,
+    missed_rules: list[dict],
+    candidates: list[dict[str, str]],
+) -> None:
+    lines = [
+        "請依據 `glossary.json` 的用語風格，為 `translations.json` 補齊以下與上游版本差異的繁體中文翻譯：",
+        "",
+    ]
+    if missed_rules:
+        lines.append(f"### 未命中的既有規則（{len(missed_rules)} 條，可能上游已改字）")
+        for item in missed_rules[:50]:
+            lines.append(f"- `[{item.get('key', '')}]` `{item.get('old', '')}`")
+        if len(missed_rules) > 50:
+            lines.append(f"- ……其餘 {len(missed_rules) - 50} 條")
+        lines.append("")
+    if candidates:
+        lines.append(f"### 偵測到的未翻譯英文 UI 屬性字串（共 {len(candidates)} 條，顯示前 60 條）")
+        for c in candidates[:60]:
+            lines.append(f"- `[{c['key']}]` `{c['old']}`")
+        if len(candidates) > 60:
+            lines.append(f"- ……其餘 {len(candidates) - 60} 條")
+        lines.append("")
+    lines.append("完成後請更新 `translations.json` 並執行 `python3 patch_zh_tw.py apply --dry-run` 確認語法與命中率。")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Incremental AI translator using GitHub Models")
+    parser = argparse.ArgumentParser(description="Detect UI diffs and optionally run AI translation")
     parser.add_argument("--extracted", type=Path, required=True, help="Extracted app.asar directory")
     parser.add_argument("--translations", type=Path, required=True, help="translations.json path")
     parser.add_argument("--glossary", type=Path, default=Path("glossary.json"), help="glossary.json path")
     parser.add_argument("--report", type=Path, default=None, help="Dry-run report.json path")
     parser.add_argument("--summary", type=Path, default=Path("ai_summary.md"), help="Markdown summary output path")
+    parser.add_argument("--candidates-out", type=Path, default=None, help="Output Markdown checklist for Copilot Issue")
     parser.add_argument("--batch-size", type=int, default=30)
     parser.add_argument("--max-batches", type=int, default=6)
-    parser.add_argument("--model", default=os.environ.get("AI_MODEL", "openai/gpt-4.1-mini"))
-    parser.add_argument(
-        "--endpoint",
-        default=os.environ.get("AI_ENDPOINT", "https://models.github.ai/inference/chat/completions"),
-    )
+    parser.add_argument("--model", default=os.environ.get("AI_MODEL", "gpt-4.1-mini"))
+    parser.add_argument("--endpoint", default=os.environ.get("AI_ENDPOINT", ""))
     args = parser.parse_args()
 
     translations = json.loads(args.translations.read_text(encoding="utf-8"))
     glossary = json.loads(args.glossary.read_text(encoding="utf-8")) if args.glossary.exists() else {}
-    missed_count = 0
+    missed_rules: list[dict] = []
     if args.report and args.report.exists():
         report = json.loads(args.report.read_text(encoding="utf-8"))
-        missed_count = len(report.get("missed_rules", []))
+        missed_rules = report.get("missed_rules", [])
 
     candidates = collect_candidates(args.extracted, translations)
-    print(f"Found {len(candidates)} candidate untranslated UI strings (missed rules: {missed_count}).")
+    print(f"Found {len(candidates)} candidate untranslated UI strings (missed rules: {len(missed_rules)}).")
 
-    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if args.candidates_out is not None:
+        write_candidates_markdown(args.candidates_out, missed_rules, candidates)
+
+    api_key = os.environ.get("AI_API_KEY", "").strip()
+    endpoint = args.endpoint.strip()
     added: list[tuple[str, str, str]] = []
-    skipped_reason = ""
+    note = ""
 
     if not candidates:
-        skipped_reason = "未偵測到需要 AI 補翻的新增介面字串。"
-    elif not token:
-        skipped_reason = "未提供 GITHUB_TOKEN，略過 AI 增量翻譯。"
+        note = "未偵測到需要補翻的新增介面字串。"
+    elif not api_key or not endpoint:
+        note = "未設定 `AI_API_KEY` / `AI_ENDPOINT`；若有未命中規則將自動開立 Issue 交由 GitHub Copilot 處理。"
     else:
         max_items = args.batch_size * args.max_batches
         work_items = candidates[:max_items]
@@ -288,17 +279,17 @@ def main() -> None:
         for start in range(0, len(work_items), args.batch_size):
             batch = work_items[start : start + args.batch_size]
             batch_olds = {b["old"] for b in batch}
-            print(f"Calling GitHub Models ({args.model}) for batch {start // args.batch_size + 1} ({len(batch)} items)...")
+            print(f"Calling AI API ({args.model}) for batch {start // args.batch_size + 1} ({len(batch)} items)...")
             try:
-                pairs = call_github_models(batch, glossary, token, args.model, args.endpoint)
+                pairs = call_openai_compatible(batch, glossary, api_key, args.model, endpoint)
             except urllib.error.HTTPError as exc:
                 body = exc.read().decode("utf-8", errors="replace")[:300]
-                print(f"[WARN] GitHub Models HTTP {exc.code}: {body}. Skipping remaining batches.")
-                skipped_reason = f"GitHub Models API 回傳 HTTP {exc.code}，已保留現有翻譯繼續建置。"
+                print(f"[WARN] AI API HTTP {exc.code}: {body}. Skipping remaining batches.")
+                note = f"AI API 回傳 HTTP {exc.code}，已保留現有翻譯繼續建置。"
                 break
             except Exception as exc:
-                print(f"[WARN] GitHub Models call failed: {exc}. Skipping remaining batches.")
-                skipped_reason = f"AI 呼叫發生錯誤（{exc}），已保留現有翻譯繼續建置。"
+                print(f"[WARN] AI API call failed: {exc}. Skipping remaining batches.")
+                note = f"AI 呼叫發生錯誤（{exc}），已保留現有翻譯繼續建置。"
                 break
 
             files_dict: dict[str, list[list[str]]] = translations.setdefault("files", {})
@@ -324,19 +315,21 @@ def main() -> None:
             )
             print(f"Added {len(added)} validated AI translations to {args.translations}.")
 
-    lines = ["### AI 增量補翻摘要", ""]
+    lines: list[str] = []
     if added:
+        lines.extend(["### AI 增量補翻摘要", ""])
         lines.append(f"- 本次透過 `{args.model}` 新增 **{len(added)}** 條繁體中文譯文：")
         for k, old, new in added[:25]:
             lines.append(f"  - `[{k}]` `{old}` → `{new}`")
         if len(added) > 25:
             lines.append(f"  - ……其餘 {len(added) - 25} 條請見 `translations.json`。")
-    else:
-        lines.append(f"- {skipped_reason or '本次無新增譯文寫入。'}")
-    if missed_count:
-        lines.append(f"- 未命中的既有規則：**{missed_count}** 條（可能因官方改版調整文字，建議檢視）。")
+    elif missed_rules:
+        lines.extend(["### 翻譯狀態", ""])
+        lines.append(f"- 本版有 **{len(missed_rules)}** 條既有規則未命中（已建立待補翻 Issue 供 GitHub Copilot / 人工更新）。")
+    elif note and api_key and endpoint:
+        lines.extend(["### AI 增量補翻摘要", "", f"- {note}"])
 
-    args.summary.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    args.summary.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     print(f"Wrote summary to {args.summary}")
 
 

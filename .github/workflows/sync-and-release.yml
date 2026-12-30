@@ -15,14 +15,14 @@ on:
         type: boolean
         default: false
       enable_ai:
-        description: '是否啟用 GitHub Models 增量 AI 補翻新增字串'
+        description: '是否啟用增量補翻檢查（設定 AI_API_KEY/AI_ENDPOINT Secret 時可自動呼叫 API）'
         required: false
         type: boolean
         default: true
 
 permissions:
   contents: write
-  models: read
+  issues: write
 
 concurrency:
   group: sync-and-release
@@ -134,16 +134,19 @@ jobs:
           python3 patch_zh_tw.py extract work/extracted --asar work/app.asar
           python3 patch_zh_tw.py apply --asar work/app.asar --dry-run --report report.json
 
-      - name: Run incremental AI translation (GitHub Models)
+      - name: Check UI diffs & optional incremental AI translation
         if: steps.upstream.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.enable_ai == true)
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_ENDPOINT: ${{ secrets.AI_ENDPOINT }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
         run: |
           python3 scripts/ai_translate_diff.py \
             --extracted work/extracted \
             --translations translations.json \
             --glossary glossary.json \
             --report report.json \
+            --candidates-out work/missing_strings.md \
             --summary ai_summary.md
 
       - name: Apply patch, verify V8 syntax & package Windows/patch assets
@@ -198,6 +201,23 @@ jobs:
             git push origin HEAD:main
           else
             echo "No changes to translations.json."
+          fi
+
+      - name: Open Copilot translation issue if rules missed
+        if: steps.upstream.outputs.skip != 'true'
+        run: |
+          TAG="${{ steps.upstream.outputs.tag }}"
+          MISSED=$(python3 -c "import json; print(len(json.load(open('final_report.json', encoding='utf-8')).get('missed_rules', [])))")
+          if [ "$MISSED" -gt 0 ] && [ -f "work/missing_strings.md" ]; then
+            TITLE="i18n: 更新 ${TAG} 繁體中文翻譯（${MISSED} 條規則未命中）"
+            EXISTING=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // ""')
+            if [ -z "$EXISTING" ]; then
+              gh issue create --title "$TITLE" --body-file work/missing_strings.md
+            else
+              echo "Issue #$EXISTING already exists for $TAG."
+            fi
+          else
+            echo "No missed rules ($MISSED); skipping issue creation."
           fi
 
       - name: Prepare Release Notes
