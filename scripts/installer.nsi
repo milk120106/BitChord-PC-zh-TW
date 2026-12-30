@@ -35,7 +35,7 @@ Section "BitChord" SecMain
 
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BitChord" "DisplayName" "BitChord (繁體中文版)"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BitChord" "DisplayVersion" "${APP_VERSION}"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BitChord" "Publisher" "TeamBitChord / zh-TW Community"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BitChord" "Publisher" "TeamBitChord / zh-TW"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BitChord" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BitChord" "UninstallString" '"$INSTDIR\Uninstall BitChord.exe"'
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\BitChord" "DisplayIcon" "$INSTDIR\BitChord.exe"

@@ -7,7 +7,7 @@
 
 # BitChord for PC（繁體中文版）
 
-### BitChord 桌面版社群繁體中文化，自動同步上游版本
+### BitChord 桌面版繁體中文，自動同步上游版本
 
 <br/>
 
@@ -25,7 +25,7 @@
 </div>
 
 > [!IMPORTANT]
-> 本倉庫為社群維護的非官方繁體中文版本，與 TeamBitChord、YouTube 或 Google 無關。
+> 本倉庫為非官方繁體中文版，與 TeamBitChord、YouTube 或 Google 無關。
 
 ---
 

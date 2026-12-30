@@ -24,5 +24,5 @@ BitChord 繁體中文化補丁說明
 - 隨時執行 restore_en.bat 即可完整還原。
 
 聲明：
-- 本補丁為社群製作之非官方繁體中文化補丁，與 TeamBitChord 官方無關。
+- 本補丁為非官方繁體中文化補丁，與 TeamBitChord 官方無關。
 - 上游專案：https://github.com/TeamBitChord/BitChord-PC（GPL-3.0）

@@ -213,7 +213,7 @@ jobs:
           ai = Path("ai_summary.md").read_text(encoding="utf-8") if Path("ai_summary.md").exists() else ""
           upstream_body = Path("work/upstream_notes.md").read_text(encoding="utf-8").strip() if Path("work/upstream_notes.md").exists() else ""
           upstream_section = f"\n<details>\n<summary>上游官方更新日誌（{tag}）</summary>\n\n{upstream_body}\n\n</details>\n" if upstream_body else ""
-          notes = f"""## {name} 繁體中文版（社群非官方版本）
+          notes = f"""## {name} 繁體中文版（非官方）
 
           同步自上游版本：[`TeamBitChord/BitChord-PC` {tag}](https://github.com/TeamBitChord/BitChord-PC/releases/tag/{tag})
 
