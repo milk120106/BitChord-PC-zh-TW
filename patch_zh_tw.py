@@ -177,7 +177,7 @@ def verify_js_syntax(modified_files: dict[str, bytes], asar_path: Path | None = 
             target = (cjs_dir if rel.endswith(".cjs") else esm_dir) / rel.replace("/", "_")
             target.write_bytes(data)
             res = subprocess.run(
-                [*cmd_prefix, str(target)],
+                [*cmd_prefix, "--", str(target.resolve())],
                 env=env,
                 capture_output=True,
                 text=True,
@@ -239,8 +239,15 @@ def cmd_extract(dest: Path, asar_path: Path | None) -> None:
         sys.exit(1)
     print(f"Extracting from: {src}")
     _, contents = read_asar(src)
+    dest_root = dest.resolve()
+    dest_root.mkdir(parents=True, exist_ok=True)
     for rel, data in contents.items():
-        out = dest / rel
+        rel_path = Path(rel)
+        if rel_path.is_absolute() or ".." in rel_path.parts:
+            raise ValueError(f"Unsafe ASAR entry path (Zip-Slip blocked): {rel!r}")
+        out = (dest_root / rel_path).resolve()
+        if not out.is_relative_to(dest_root):
+            raise ValueError(f"ASAR entry escapes destination directory: {rel!r}")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data)
     print(f"Extracted {len(contents)} files to {dest}")

@@ -56,23 +56,37 @@ jobs:
 
       - name: Check upstream release
         id: upstream
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_FORCE: ${{ inputs.force || 'false' }}
         run: |
           mkdir -p work
-          INPUT_TAG="${{ inputs.tag }}"
           if [ -n "$INPUT_TAG" ]; then
-            JSON=$(gh api "repos/${UPSTREAM_REPO}/releases/tags/${INPUT_TAG}")
+            if [[ ! "$INPUT_TAG" =~ ^v?[0-9]+\.[0-9]+(\.[0-9]+)?([.-][A-Za-z0-9]+)?$ ]]; then
+              echo "::error::Invalid INPUT_TAG format: $INPUT_TAG"
+              exit 1
+            fi
+            JSON=$(gh api -- "repos/${UPSTREAM_REPO}/releases/tags/${INPUT_TAG}")
           else
-            JSON=$(gh api "repos/${UPSTREAM_REPO}/releases/latest")
+            JSON=$(gh api -- "repos/${UPSTREAM_REPO}/releases/latest")
           fi
-          echo "$JSON" > work/upstream_release.json
+          printf '%s\n' "$JSON" > work/upstream_release.json
 
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, re
           from pathlib import Path
 
+          TAG_RE = re.compile(r"^v?[0-9]+\.[0-9]+(\.[0-9]+)?([.-][A-Za-z0-9]+)?$")
+          VER_RE = re.compile(r"^[0-9]+\.[0-9]+(\.[0-9]+)?([.-][A-Za-z0-9]+)?$")
+          URL_PREFIX = "https://github.com/TeamBitChord/BitChord-PC/releases/download/"
+
           d = json.loads(Path("work/upstream_release.json").read_text(encoding="utf-8"))
           tag = d["tag_name"]
-          name = d.get("name") or tag
+          if not TAG_RE.match(tag):
+              raise SystemExit(f"Unsafe upstream tag_name: {tag!r}")
+
+          name = (d.get("name") or tag).replace("\r", "").replace("\n", " ").strip()
+          Path("work/upstream_name.txt").write_text(name, encoding="utf-8")
           Path("work/upstream_notes.md").write_text((d.get("body") or "").strip(), encoding="utf-8")
 
           win = next((a for a in d["assets"] if a["name"].endswith("-win-x64.exe")), None)
@@ -80,23 +94,29 @@ jobs:
           if not win:
               raise SystemExit("No -win-x64.exe asset found in upstream release")
 
+          win_url = win["browser_download_url"]
+          if not win_url.startswith(URL_PREFIX):
+              raise SystemExit(f"Unexpected win_url origin: {win_url!r}")
+
+          deb_url = deb["browser_download_url"] if deb else ""
+          if deb_url and not deb_url.startswith(URL_PREFIX):
+              raise SystemExit(f"Unexpected deb_url origin: {deb_url!r}")
+
           m = re.search(r"BitChord-([0-9]+\.[0-9]+\.[0-9]+)-win-x64\.exe", win["name"])
           version = m.group(1) if m else tag.lstrip("v")
+          if not VER_RE.match(version):
+              raise SystemExit(f"Unsafe version string: {version!r}")
 
           print(f"tag={tag}")
-          print(f"name={name}")
           print(f"version={version}")
-          print(f"win_url={win['browser_download_url']}")
-          print(f"win_name={win['name']}")
-          print(f"deb_url={deb['browser_download_url'] if deb else ''}")
-          print(f"deb_name={deb['name'] if deb else ''}")
+          print(f"win_url={win_url}")
+          print(f"deb_url={deb_url}")
           PY
 
           TAG=$(grep '^tag=' "$GITHUB_OUTPUT" | cut -d= -f2-)
-          FORCE="${{ inputs.force || 'false' }}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          if gh release view -- "$TAG" >/dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-            if [ "$FORCE" != "true" ]; then
+            if [ "$INPUT_FORCE" != "true" ]; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
               echo "Release $TAG already exists and force is false. Skipping."
             else
@@ -109,24 +129,26 @@ jobs:
 
       - name: Download upstream Windows installer & extract app
         if: steps.upstream.outputs.skip != 'true'
+        env:
+          WIN_URL: ${{ steps.upstream.outputs.win_url }}
         run: |
           mkdir -p work/installer work/win_app work/extracted dist
-          curl -fSL -o "work/${{ steps.upstream.outputs.win_name }}" "${{ steps.upstream.outputs.win_url }}"
-          7z x "work/${{ steps.upstream.outputs.win_name }}" -owork/installer -y
-          if [ -f "work/installer/\$PLUGINSDIR/app-64.7z" ]; then
-            7z x "work/installer/\$PLUGINSDIR/app-64.7z" -owork/win_app -y
-            cp "work/win_app/resources/app.asar" work/app.asar
+          curl -fSL -o work/upstream-win.exe -- "$WIN_URL"
+          7z x work/upstream-win.exe -owork/installer -y
+          if [ -f 'work/installer/$PLUGINSDIR/app-64.7z' ]; then
+            7z x 'work/installer/$PLUGINSDIR/app-64.7z' -owork/win_app -y
+            cp -- work/win_app/resources/app.asar work/app.asar
           else
             FOUND=$(find work/installer -name "app.asar" | head -n 1)
             if [ -n "$FOUND" ]; then
-              cp "$FOUND" work/app.asar
+              cp -- "$FOUND" work/app.asar
             else
               echo "Contents of installer:"
               find work/installer -maxdepth 3
               exit 1
             fi
           fi
-          ls -lh work/app.asar
+          ls -lh -- work/app.asar
 
       - name: Extract ASAR & dry-run existing translations
         if: steps.upstream.outputs.skip != 'true'
@@ -151,34 +173,36 @@ jobs:
 
       - name: Apply patch, verify V8 syntax & package Windows/patch assets
         if: steps.upstream.outputs.skip != 'true'
+        env:
+          VER: ${{ steps.upstream.outputs.version }}
+          TAG: ${{ steps.upstream.outputs.tag }}
         run: |
-          VER="${{ steps.upstream.outputs.version }}"
-          TAG="${{ steps.upstream.outputs.tag }}"
-
           python3 patch_zh_tw.py apply --asar work/app.asar --out dist/app.asar --report final_report.json
-          python3 scripts/build_release_zip.py "$TAG"
+          python3 scripts/build_release_zip.py -- "$TAG"
 
           if [ -f "work/win_app/BitChord.exe" ]; then
-            cp dist/app.asar work/win_app/resources/app.asar
+            cp -- dist/app.asar work/win_app/resources/app.asar
             makensis \
               -DAPP_VERSION="$VER" \
               -DSRC_DIR="$PWD/work/win_app" \
               -DOUT_FILE="$PWD/dist/BitChord-${VER}-win-x64-zh-TW.exe" \
               scripts/installer.nsi
-            (cd work/win_app && zip -qr "$OLDPWD/dist/BitChord-${VER}-win-x64-portable-zh-TW.zip" .)
+            (cd work/win_app && zip -qr -- "$OLDPWD/dist/BitChord-${VER}-win-x64-portable-zh-TW.zip" .)
           fi
 
       - name: Package Linux .deb
         if: steps.upstream.outputs.skip != 'true' && steps.upstream.outputs.deb_url != ''
+        env:
+          VER: ${{ steps.upstream.outputs.version }}
+          DEB_URL: ${{ steps.upstream.outputs.deb_url }}
         run: |
-          VER="${{ steps.upstream.outputs.version }}"
-          curl -fSL -o "work/${{ steps.upstream.outputs.deb_name }}" "${{ steps.upstream.outputs.deb_url }}"
+          curl -fSL -o work/upstream-linux.deb -- "$DEB_URL"
           mkdir -p work/deb_root
-          dpkg-deb -R "work/${{ steps.upstream.outputs.deb_name }}" work/deb_root
+          dpkg-deb -R work/upstream-linux.deb work/deb_root
           DEB_ASAR=$(find work/deb_root -name "app.asar" | head -n 1)
           if [ -n "$DEB_ASAR" ]; then
             python3 patch_zh_tw.py apply --asar "$DEB_ASAR" --out "${DEB_ASAR}.patched"
-            mv "${DEB_ASAR}.patched" "$DEB_ASAR"
+            mv -- "${DEB_ASAR}.patched" "$DEB_ASAR"
             dpkg-deb -b work/deb_root "dist/BitChord-${VER}-linux-amd64-zh-TW.deb"
           else
             echo "[WARN] app.asar not found inside .deb; skipping .deb packaging."
@@ -187,17 +211,19 @@ jobs:
       - name: Generate SHA256SUMS.txt
         if: steps.upstream.outputs.skip != 'true'
         run: |
-          (cd dist && sha256sum * > SHA256SUMS.txt)
+          (cd dist && sha256sum -- ./* | sed 's| \./| |' > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
       - name: Commit updated translations.json if changed
         if: steps.upstream.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.upstream.outputs.tag }}
         run: |
-          if ! git diff --quiet translations.json; then
+          if ! git diff --quiet -- translations.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add translations.json
-            git commit -m "chore(i18n): AI incremental translations for ${{ steps.upstream.outputs.tag }} [skip ci]"
+            git add -- translations.json
+            git commit -m "chore(i18n): AI incremental translations for ${TAG} [skip ci]"
             git push origin HEAD:main
           else
             echo "No changes to translations.json."
@@ -205,8 +231,9 @@ jobs:
 
       - name: Open Copilot translation issue if rules missed
         if: steps.upstream.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.upstream.outputs.tag }}
         run: |
-          TAG="${{ steps.upstream.outputs.tag }}"
           MISSED=$(python3 -c "import json; print(len(json.load(open('final_report.json', encoding='utf-8')).get('missed_rules', [])))")
           if [ "$MISSED" -gt 0 ] && [ -f "work/missing_strings.md" ]; then
             TITLE="i18n: 更新 ${TAG} 繁體中文翻譯（${MISSED} 條規則未命中）"
@@ -222,13 +249,17 @@ jobs:
 
       - name: Prepare Release Notes
         if: steps.upstream.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.upstream.outputs.tag }}
+          VER: ${{ steps.upstream.outputs.version }}
         run: |
           python3 - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
-          tag = "${{ steps.upstream.outputs.tag }}"
-          ver = "${{ steps.upstream.outputs.version }}"
-          name = "${{ steps.upstream.outputs.name }}"
+
+          tag = os.environ["TAG"]
+          ver = os.environ["VER"]
+          name = Path("work/upstream_name.txt").read_text(encoding="utf-8").strip() if Path("work/upstream_name.txt").exists() else tag
           rep = json.loads(Path("final_report.json").read_text(encoding="utf-8"))
           ai = Path("ai_summary.md").read_text(encoding="utf-8") if Path("ai_summary.md").exists() else ""
           upstream_body = Path("work/upstream_notes.md").read_text(encoding="utf-8").strip() if Path("work/upstream_notes.md").exists() else ""
@@ -255,10 +286,12 @@ jobs:
 
       - name: Publish GitHub Release
         if: steps.upstream.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.upstream.outputs.tag }}
+          EXISTS: ${{ steps.upstream.outputs.exists }}
         run: |
-          TAG="${{ steps.upstream.outputs.tag }}"
-          if [ "${{ steps.upstream.outputs.exists }}" = "true" ]; then
-            gh release delete "$TAG" --yes --cleanup-tag || true
+          if [ "$EXISTS" = "true" ]; then
+            gh release delete -- "$TAG" --yes --cleanup-tag || true
           fi
           NOTES_FILE="dist/RELEASE_NOTES.md"
           FILES=()
@@ -266,6 +299,6 @@ jobs:
             [ "$f" = "$NOTES_FILE" ] && continue
             [ -f "$f" ] && FILES+=("$f")
           done
-          gh release create "$TAG" "${FILES[@]}" \
+          gh release create -- "$TAG" "${FILES[@]}" \
             --title "BitChord ${TAG} 繁體中文版" \
             --notes-file "$NOTES_FILE"

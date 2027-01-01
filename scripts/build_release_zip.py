@@ -3,11 +3,13 @@
 
 from __future__ import annotations
 
+import re
 import sys
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+TAG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 INCLUDE_FILES = [
     "patch_zh_tw.py",
     "translations.json",
@@ -18,10 +20,16 @@ INCLUDE_FILES = [
 
 
 def main() -> None:
-    tag = sys.argv[1] if len(sys.argv) > 1 else "dev"
-    dist_dir = ROOT / "dist"
+    args = [a for a in sys.argv[1:] if a != "--"]
+    tag = args[0] if args else "dev"
+    if not TAG_RE.match(tag) or ".." in tag:
+        raise ValueError(f"Invalid release tag for filename: {tag!r}")
+
+    dist_dir = (ROOT / "dist").resolve()
     dist_dir.mkdir(parents=True, exist_ok=True)
-    zip_path = dist_dir / f"BitChord-zh-TW-patch-{tag}.zip"
+    zip_path = (dist_dir / f"BitChord-zh-TW-patch-{tag}.zip").resolve()
+    if not zip_path.is_relative_to(dist_dir):
+        raise ValueError(f"Unsafe output path: {zip_path}")
 
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for rel in INCLUDE_FILES:
